@@ -117,6 +117,20 @@ const ABOUT = {
 const RELEASES = [
   /* ===== COMPILATION ===== */
   {
+    title: "WE DIE YOUNG vol.9",
+    artist: "Various Artists",
+    type: "COMPILATION",
+    date: "2026-10-25",
+    cover: "https://f4.bcbits.com/img/a1957999801_10.jpg",
+    description: "Same soul, New body — 原点に立ち返り再構築された全17曲。アジア最大のBass Musicコンピレーション第9弾。",
+    description_en: "Same soul, New body — 17 tracks rebuilt from the ground up. The 9th installment of Asia's biggest bass music compilation series.",
+    links: {
+      stream:   "https://www.submithub.com/link/wdy9",
+      bandcamp: "https://wedieyoung.bandcamp.com/album/we-die-young-vol-9",
+      "buy cd": "https://www.diverse.direct/we-die-young/wdy-047/"
+    }
+  },
+  {
     title: "AFTERLIFE vol.1",
     artist: "Various Artists",
     type: "COMPILATION",
@@ -1290,6 +1304,29 @@ const EVENTS = [
    ------------------------------------------------------------ */
 const NEWS = [
   {
+    date: "2026-11-27",
+    category: "RELEASE",
+    title: "WE DIE YOUNG vol.9 配信開始",
+    title_en: "WE DIE YOUNG vol.9 Now Streaming",
+    body: "アジア最大のBass Musicコンピレーション第9弾「WE DIE YOUNG vol.9」がストリーミング配信開始。原点に立ち返り再構築された全17曲を収録。",
+    body_en: "\"WE DIE YOUNG vol.9,\" the 9th installment of Asia's biggest bass music compilation series, is now streaming. 17 tracks, rebuilt from the ground up.",
+    link: "",
+    image: "https://f4.bcbits.com/img/a1957999801_10.jpg",
+    article: [
+      "2026年11月27日、WE DIE YOUNGのレーベルコンピレーションアルバム「WE DIE YOUNG vol.9」が各ストリーミングサービスで配信開始されました。CDはDiverse Direct / TANO*C STOREで販売中です。",
+      "On November 27, 2026, WE DIE YOUNG’s label compilation album “WE DIE YOUNG vol.9” became available on all major streaming services. The CD is on sale at Diverse Direct / TANO*C STORE.",
+      "Same soul, New body\n原点に立ち返り再構築された17曲。アジア最大のBass Musicコンピレーション第9弾！",
+      "Same soul, New body\n17 tracks, rebuilt from the ground up. The 9th installment of Asia's biggest bass music compilation series.",
+      "🎧 TRACKLIST\n01. rejection – Dive\n02. ECLAIR – Hyperactive\n03. Vishnu Okuno – Rudeboy Rules\n04. Lactar1uz – Louder\n05. Douji Wiix – BLARE.\n06. sSlowly – MAZE\n07. ZiXS – YOUR LOVE\n08. SMWLAYY – SAVE ME\n09. Save Me The Trouble – Finally\n10. KO3 – Higher Place\n11. Xeno & PHRYG – Get Back\n12. crp. – FUTC\n13. ARKI – FALLING\n14. The Herb Shop – Maniac\n15. NEON – Sunrise\n16. Rizpect & phosxdraw – got u\n17. rejection & sh0wtime & idreamu – DON'T GO\n\nARTWORK – kyasya\nMASTERING – rejection\nPRODUCER – rejection"
+    ],
+    articleLinks: [
+      { label: "LISTEN / STREAM", url: "https://www.submithub.com/link/wdy9" },
+      { label: "Bandcamp", url: "https://wedieyoung.bandcamp.com/album/we-die-young-vol-9" },
+      { label: "Diverse Direct", url: "https://www.diverse.direct/we-die-young/wdy-047/" },
+      { label: "TANO*C STORE", url: "https://www.tanocstore.net/shopdetail/000000004707/" }
+    ]
+  },
+  {
     date: "2026-10-21",
     category: "RELEASE",
     title: "RAVEMODE vol.2 リリース決定＆予約開始（CD）",
@@ -2274,8 +2311,8 @@ const ARTISTS = {
   featured: [
     {
       name: "vishnu okuno",
-      works: "10作品参加",
-      works_en: "10 releases",
+      works: "11作品参加",
+      works_en: "11 releases",
       location: "Japan",
       bio: "WE DIE YOUNGの中心メンバー。エモーショナルなメロディとモダンなTrap/Bassを融合させたサウンドで、コンピレーションvol.2以降の常連として活躍。アルバム『ANGELvoid』も発表している。",
       bio_en: "A core member of WE DIE YOUNG. With a sound fusing emotional melodies and modern Trap/Bass, he has been a regular since compilation vol.2. He has also released the album ANGELvoid.",
@@ -2289,8 +2326,8 @@ const ARTISTS = {
     },
     {
       name: "The Herb Shop",
-      works: "9作品参加",
-      works_en: "9 releases",
+      works: "10作品参加",
+      works_en: "10 releases",
       location: "Japan",
       bio: "ハウスビートを軸に、サブカルチャーとベースミュージックの感性を併せ持つ日本のProducer/DJ。vol.1から長く参加し、EP『IRIS/CTRL』もリリース。幅広い質感のサウンドを操る。",
       bio_en: "A Japanese producer/DJ who pairs house beats with a sensibility spanning subculture and bass music. A long-time contributor since vol.1, he also released the EP IRIS/CTRL, handling a wide range of sonic textures.",
@@ -2304,8 +2341,8 @@ const ARTISTS = {
     },
     {
       name: "crp.",
-      works: "8作品参加",
-      works_en: "8 releases",
+      works: "9作品参加",
+      works_en: "9 releases",
       location: "Japan",
       bio: "札幌拠点のProducer/DJ。中毒性のあるフックとアンビエント、心地よいグルーヴが持ち味。vol.3以降コンスタントに参加し、レーベルを支える存在のひとり。",
       bio_en: "A Sapporo-based producer/DJ known for addictive hooks, ambience and a comfortable groove. A steady contributor since vol.3 and one of the pillars supporting the label.",
@@ -2336,8 +2373,8 @@ const ARTISTS = {
     },
     {
       name: "KO3",
-      works: "7作品参加",
-      works_en: "7 releases",
+      works: "8作品参加",
+      works_en: "8 releases",
       location: "Japan",
       bio: "日本のProducer/DJ。ハウスビートを軸に、Bass Musicのトレンドをハイブリッドに取り入れている。vol.4以降の常連で、ライブでもレーベルの核を担う一人。",
       bio_en: "A Japanese producer/DJ who builds on house beats while hybridizing the latest bass music trends. A regular since vol.4 and one of the label's core members on stage as well.",
@@ -2384,6 +2421,21 @@ const ARTISTS = {
       }
     },
     {
+      name: "ECLAIR",
+      works: "6作品参加",
+      works_en: "6 releases",
+      location: "Japan",
+      bio: "クリアかつ厚みのある独自のサウンドデザインを探求するプロデューサー。Trap / Rave / Dubstepを軸に、シングル『NEED YOU』も発表。アンダーグラウンドシーンに頭角を表す。",
+      bio_en: "A producer exploring a clear yet thick, distinctive sound design. Centered on Trap / Rave / Dubstep, he also released the single NEED YOU, making his mark in the underground scene.",
+      photo: "assets/images/artists/eclair.jpg",
+      socials: {
+        instagram:  "https://www.instagram.com/the_eclair_/",
+        x:          "https://x.com/IamECLAIR",
+        soundcloud: "https://soundcloud.com/eclair_music",
+        spotify:    "https://open.spotify.com/artist/5MOWFk4njjBKLC3KjdaBpJ"
+      }
+    },
+    {
       name: "Ruxxi",
       works: "5作品参加",
       works_en: "5 releases",
@@ -2415,18 +2467,49 @@ const ARTISTS = {
       }
     },
     {
-      name: "ECLAIR",
+      name: "ZiXS",
+      works: "5作品参加",
+      works_en: "5 releases",
+      location: "Thailand",
+      bio: "タイ出身のEDMプロデューサー。vol.5以降のコンピレーションに参加し、シングル『One More』も発表。Dubstep出身の重厚なBassが持ち味。",
+      bio_en: "An EDM producer from Thailand. Featured on compilations since vol.5, he also released the single One More. His signature is heavyweight, Dubstep-rooted bass.",
+      photo: "assets/images/artists/zixs.jpg",
+      socials: {
+        instagram:  "https://www.instagram.com/zixss_bloomii/",
+        x:          "https://x.com/ZiXS_BLOOMii",
+        soundcloud: "https://soundcloud.com/zixsszixss",
+        spotify:    "https://open.spotify.com/artist/2iyx25FsDfapixzrY9c8Bf"
+      }
+    },
+    {
+      name: "sh0wtime",
+      works: "5作品参加",
+      works_en: "5 releases",
+      location: "USA",
+      bio: "Trap/Bassを軸に制作するプロデューサー。シングル『U FEEL THE SAME!』をはじめ、vol.5〜7のコンピレーションにトラックを提供している。",
+      bio_en: "A producer working around Trap/Bass. Starting with the single U FEEL THE SAME!, he has provided tracks to the vol.5–7 compilations.",
+      photo: "assets/images/artists/sh0wtime.jpg",
+      socials: {
+        instagram:  "https://www.instagram.com/sh0wtime.lol/",
+        x:          "https://x.com/Sh0wtimeDTM",
+        soundcloud: "https://soundcloud.com/sh0wtimelol",
+        spotify:    "https://open.spotify.com/artist/5dyoUoZBKGFi2pJuB2dGqG"
+      }
+    },
+    {
+      name: "Douji Wiix",
       works: "5作品参加",
       works_en: "5 releases",
       location: "Japan",
-      bio: "クリアかつ厚みのある独自のサウンドデザインを探求するプロデューサー。Trap / Rave / Dubstepを軸に、シングル『NEED YOU』も発表。アンダーグラウンドシーンに頭角を表す。",
-      bio_en: "A producer exploring a clear yet thick, distinctive sound design. Centered on Trap / Rave / Dubstep, he also released the single NEED YOU, making his mark in the underground scene.",
-      photo: "assets/images/artists/eclair.jpg",
+      bio: "島根県を拠点に活動するDJ/プロデューサー。vol.6以降の常連で、シングル『Mental』も発表。\"Neo Kagura Vibes\"を掲げ唯一無二の和サウンドを取り入れる。",
+      bio_en: "A DJ/producer based in Shimane, Japan. A regular since vol.6, he also released the single Mental. Under the banner \"Neo Kagura Vibes,\" he weaves in a one-of-a-kind Japanese sound.",
+      photo: "assets/images/artists/douji-wiix.jpg",
       socials: {
-        instagram:  "https://www.instagram.com/the_eclair_/",
-        x:          "https://x.com/IamECLAIR",
-        soundcloud: "https://soundcloud.com/eclair_music",
-        spotify:    "https://open.spotify.com/artist/5MOWFk4njjBKLC3KjdaBpJ"
+        instagram:  "https://www.instagram.com/doujiwiix/",
+        x:          "https://x.com/doujiwiix",
+        soundcloud: "https://soundcloud.com/doujiwiix",
+        spotify:    "https://open.spotify.com/artist/0SrNofQjxXwL2Ob3QokvFJ",
+        linktree:   "https://linktr.ee/doujiwiix"
       }
     },
     {
@@ -2444,52 +2527,6 @@ const ARTISTS = {
         soundcloud: "https://soundcloud.com/rexy_dexy_music",
         spotify:    "https://open.spotify.com/artist/2dDxUopU3lpeumfdSzsICh"
       }
-    },
-    {
-      name: "ZiXS",
-      works: "4作品参加",
-      works_en: "4 releases",
-      location: "Thailand",
-      bio: "タイ出身のEDMプロデューサー。vol.5以降のコンピレーションに参加し、シングル『One More』も発表。Dubstep出身の重厚なBassが持ち味。",
-      bio_en: "An EDM producer from Thailand. Featured on compilations since vol.5, he also released the single One More. His signature is heavyweight, Dubstep-rooted bass.",
-      photo: "assets/images/artists/zixs.jpg",
-      socials: {
-        instagram:  "https://www.instagram.com/zixss_bloomii/",
-        x:          "https://x.com/ZiXS_BLOOMii",
-        soundcloud: "https://soundcloud.com/zixsszixss",
-        spotify:    "https://open.spotify.com/artist/2iyx25FsDfapixzrY9c8Bf"
-      }
-    },
-    {
-      name: "sh0wtime",
-      works: "4作品参加",
-      works_en: "4 releases",
-      location: "USA",
-      bio: "Trap/Bassを軸に制作するプロデューサー。シングル『U FEEL THE SAME!』をはじめ、vol.5〜7のコンピレーションにトラックを提供している。",
-      bio_en: "A producer working around Trap/Bass. Starting with the single U FEEL THE SAME!, he has provided tracks to the vol.5–7 compilations.",
-      photo: "assets/images/artists/sh0wtime.jpg",
-      socials: {
-        instagram:  "https://www.instagram.com/sh0wtime.lol/",
-        x:          "https://x.com/Sh0wtimeDTM",
-        soundcloud: "https://soundcloud.com/sh0wtimelol",
-        spotify:    "https://open.spotify.com/artist/5dyoUoZBKGFi2pJuB2dGqG"
-      }
-    },
-    {
-      name: "Douji Wiix",
-      works: "4作品参加",
-      works_en: "4 releases",
-      location: "Japan",
-      bio: "島根県を拠点に活動するDJ/プロデューサー。vol.6以降の常連で、シングル『Mental』も発表。\"Neo Kagura Vibes\"を掲げ唯一無二の和サウンドを取り入れる。",
-      bio_en: "A DJ/producer based in Shimane, Japan. A regular since vol.6, he also released the single Mental. Under the banner \"Neo Kagura Vibes,\" he weaves in a one-of-a-kind Japanese sound.",
-      photo: "assets/images/artists/douji-wiix.jpg",
-      socials: {
-        instagram:  "https://www.instagram.com/doujiwiix/",
-        x:          "https://x.com/doujiwiix",
-        soundcloud: "https://soundcloud.com/doujiwiix",
-        spotify:    "https://open.spotify.com/artist/0SrNofQjxXwL2Ob3QokvFJ",
-        linktree:   "https://linktr.ee/doujiwiix"
-      }
     }
   ],
 
@@ -2497,35 +2534,35 @@ const ARTISTS = {
   /* ★ 名前と参加数（または代表作）のみ。多い順 → 名前順 */
   roster: [
     { name: "rejection",      note: "Owner / 全コンピ" },
-    { name: "vishnu okuno",   note: "10作品" },
-    { name: "The Herb Shop",  note: "9作品" },
-    { name: "crp.",           note: "8作品" },
+    { name: "vishnu okuno",   note: "11作品" },
+    { name: "The Herb Shop",  note: "10作品" },
+    { name: "crp.",           note: "9作品" },
     { name: "Redsign",        note: "8作品" },
-    { name: "KO3",            note: "7作品" },
-    { name: "Exodynamix",     note: "6作品" },
-    { name: "MTGD",           note: "6作品" },
+    { name: "KO3",            note: "8作品" },
+    { name: "Exodynamix",     note: "7作品" },
+    { name: "MTGD",           note: "7作品" },
+    { name: "ECLAIR",         note: "6作品" },
     { name: "Ruxxi",          note: "5作品" },
     { name: "mahziel",        note: "5作品" },
-    { name: "ECLAIR",         note: "5作品" },
+    { name: "ZiXS",           note: "5作品" },
+    { name: "sh0wtime",       note: "5作品" },
+    { name: "Douji Wiix",     note: "5作品" },
     { name: "REXY=DEXY",      note: "4作品" },
-    { name: "ZiXS",           note: "4作品" },
-    { name: "sh0wtime",       note: "4作品" },
-    { name: "Douji Wiix",     note: "4作品" },
+    { name: "SMWLAYY",        note: "4作品" },
+    { name: "Xeno",           note: "4作品" },
     { name: "Aiyru",          note: "3作品" },
     { name: "yadosan",        note: "3作品" },
     { name: "Diat",           note: "3作品" },
     { name: "CONF!RM",        note: "3作品" },
-    { name: "SMWLAYY",        note: "3作品" },
     { name: "VOLTA",          note: "3作品" },
-    { name: "Xeno",           note: "3作品" },
     { name: "MOSHIMOSH",      note: "3作品" },
     { name: "LAGnaf",         note: "3作品" },
+    { name: "ARKI",           note: "3作品" },
     { name: "21SWINGS",       note: "2作品" },
     { name: "crayvxn",        note: "2作品" },
     { name: "ZxNX",           note: "2作品" },
     { name: "Müxek",          note: "2作品" },
     { name: "reeload",        note: "2作品" },
-    { name: "ARKI",           note: "2作品" },
     { name: "Zexnum",         note: "2作品" },
     { name: "Tohrchu",        note: "2作品" },
     { name: "HaLuna",         note: "2作品" },
@@ -2535,11 +2572,12 @@ const ARTISTS = {
     { name: "SiZZ",           note: "2作品（旧SIZ）" },
     { name: "yosumi",         note: "2作品" },
     { name: "LESTONE",        note: "2作品" },
+    { name: "Lactar1uz",      note: "2作品" },
+    { name: "Save Me The Trouble", note: "2作品" },
     { name: "Systile",        note: "Know Your Buff" },
     { name: "BINi",           note: "TOMA" },
     { name: "areg",           note: "MAKE ME FEEL" },
     { name: "CRUX",           note: "JUMP!" },
-    { name: "Save Me The Trouble", note: "MODE" },
     { name: "AKLA",           note: "HereItAgain" },
     { name: "Viticz",         note: "Rangda" },
     { name: "Namya",          note: "Rangda" },
@@ -2548,7 +2586,6 @@ const ARTISTS = {
     { name: "KANAKA",         note: "DONTPLAY" },
     { name: "Kawashiii",      note: "Medication" },
     { name: "XeroC'tok",      note: "Ballade" },
-    { name: "Lactar1uz",      note: "Falling 4 U" },
     { name: "Butterfly Zone", note: "Ghostmode" },
     { name: "WATARU",         note: "Starfall" },
     { name: "Violet.MKII",    note: "Karma Strike" },
@@ -2578,6 +2615,12 @@ const ARTISTS = {
     { name: "X2lowline",      note: "AFTERLIFE vol.1" },
     { name: "SLEEPYHEVD",     note: "AFTERLIFE vol.1" },
     { name: "yugaku",         note: "AFTERLIFE vol.1" },
-    { name: "shiraishi",      note: "AFTERLIFE vol.1" }
+    { name: "shiraishi",      note: "AFTERLIFE vol.1" },
+    { name: "sSlowly",        note: "vol.9" },
+    { name: "PHRYG",          note: "vol.9" },
+    { name: "NEON",           note: "vol.9" },
+    { name: "Rizpect",        note: "vol.9" },
+    { name: "phosxdraw",      note: "vol.9" },
+    { name: "idreamu",        note: "vol.9" }
   ]
 };
