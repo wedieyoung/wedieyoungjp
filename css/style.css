@@ -55,7 +55,8 @@ body {
   font-size: 16px;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* sticky の基準をビューポートに保ちながら横のはみ出しを切る */
+  overflow-x: clip;
 }
 
 img { max-width: 100%; display: block; }
@@ -722,7 +723,7 @@ ul { list-style: none; }
   border-bottom: 1px solid var(--line);
   padding-bottom: 18px;
 }
-.section-bar a {
+.section-bar a, .catalog__all {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: .24em;
@@ -733,6 +734,64 @@ ul { list-style: none; }
 }
 .section-bar a:hover { color: var(--red); }
 .section-bar a:active { transform: scale(.97); }
+
+/* ============ ホームの全作品カタログ ============ */
+.catalog { height: calc(100svh + var(--n, 0) * 9svh); background: var(--void); }
+.catalog__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  align-items: center;
+}
+.catalog__pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--catalog-grain);
+  opacity: .07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.catalog__pin > svg { position: absolute; }
+.catalog__intro { padding: 0 1rem 0 5vw; }
+.catalog__year {
+  margin: 1.25rem 0 .75rem;
+  font: 400 clamp(4.5rem, 11vw, 10.5rem)/.9 var(--font-display);
+  color: var(--bone);
+}
+.catalog__summary { font: 400 .95rem/1.5 var(--font-body); color: var(--ash); }
+.catalog__all { display: inline-block; margin-top: 1.25rem; }
+.catalog__all:hover { color: var(--bone); }
+.catalog__reel { position: relative; overflow: clip; padding: 6px 0; }
+.catalog__track {
+  position: relative;
+  display: flex;
+  gap: clamp(1.5rem, 2vw, 1.75rem);
+  list-style: none;
+  will-change: transform;
+}
+.catalog__card { flex: 0 0 clamp(11rem, 17vw, 17rem); transform-origin: center bottom; }
+.catalog__card a { display: block; }
+.catalog__card a:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+.catalog__cover { display: block; overflow: hidden; aspect-ratio: 1; border-radius: 3px; }
+.catalog__cover img { width: 100%; height: 100%; object-fit: cover; }
+.catalog__title, .catalog__artist { display: block; overflow-wrap: anywhere; line-height: 1.35; }
+.catalog__title { margin-top: .75rem; font-size: 1rem; font-weight: 500; }
+.catalog__artist { margin-top: .2rem; font-size: .85rem; color: var(--ash); }
+.catalog__progress { height: 1px; margin-top: 1.25rem; background: var(--red); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 767px) {
+  .catalog__pin { grid-template-columns: minmax(0, 1fr); align-content: center; gap: min(4svh, 2rem); }
+  .catalog__intro { padding: 0 5vw; }
+  .catalog__year { margin: .5rem 0; font-size: clamp(3rem, 14vw, 5.5rem); }
+  .catalog__all { margin-top: .5rem; }
+  .catalog__track { gap: clamp(1rem, 2.4vw, 3rem); }
+  .catalog__card { flex-basis: min(46vw, 38svh); }
+}
+#page-home .reveal:not(.in) { transform: none; }
 
 /* ============ リリースカード ============ */
 .release-grid {

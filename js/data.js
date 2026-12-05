@@ -117,11 +117,25 @@ const ABOUT = {
 const RELEASES = [
   /* ===== COMPILATION ===== */
   {
+    title: "RAVEMODE vol.2",
+    artist: "Various Artists",
+    type: "COMPILATION",
+    date: "2026-10-25",
+    cover: "assets/images/uploads/bc-a0331094160-1024.webp",
+    description: "RAVE LIVES WITHIN — 秘められた全ての衝動を解放せよ！WE DIE YOUNGが送る次世代RAVEコンピレーション第2弾。全11曲収録。",
+    description_en: "RAVE LIVES WITHIN — unleash every hidden impulse! The second installment of WE DIE YOUNG's next-generation RAVE compilation series. 11 tracks.",
+    links: {
+      stream:   "https://www.submithub.com/link/ravemode-vol-2",
+      bandcamp: "https://wedieyoung.bandcamp.com/album/ravemode-vol-2",
+      "buy cd": "https://www.diverse.direct/we-die-young/wdy-048/"
+    }
+  },
+  {
     title: "WE DIE YOUNG vol.9",
     artist: "Various Artists",
     type: "COMPILATION",
     date: "2026-10-25",
-    cover: "https://f4.bcbits.com/img/a1957999801_10.jpg",
+    cover: "assets/images/uploads/we-die-young-vol-9-a1957999801-1024.webp",
     description: "Same soul, New body — 原点に立ち返り再構築された全17曲。アジア最大のBass Musicコンピレーション第9弾。",
     description_en: "Same soul, New body — 17 tracks rebuilt from the ground up. The 9th installment of Asia's biggest bass music compilation series.",
     links: {
@@ -135,7 +149,7 @@ const RELEASES = [
     artist: "Various Artists",
     type: "COMPILATION",
     date: "2026-04-27",
-    cover: "https://f4.bcbits.com/img/a0311867667_10.jpg",
+    cover: "assets/images/uploads/afterlife-vol-1-a0311867667-1024.webp",
     description: "WE DIE YOUNGの新コンセプト・コンピレーションアルバム。Future Bass / Wave / Garage等のメロディックなサウンドを軸にした全12曲収録。",
     description_en: "A new-concept compilation album from WE DIE YOUNG. 12 tracks built around melodic sounds like Future Bass, Wave and Garage.",
     links: {
@@ -149,7 +163,7 @@ const RELEASES = [
     artist: "Various Artists",
     type: "COMPILATION",
     date: "2026-04-27",
-    cover: "https://f4.bcbits.com/img/a0656935817_10.jpg",
+    cover: "assets/images/uploads/we-die-young-vol-8-a0656935817-1024.webp",
     description: "極限までDEEPに、容赦ないほどにDARKなサウンドが切り刻む！最先端のBASS MUSICを更新し続けるWE DIE YOUNGシリーズ第八弾",
     description_en: "Deep to the extreme, mercilessly dark sounds tear through. The eighth installment of the WE DIE YOUNG series, forever updating cutting-edge bass music.",
     links: {
@@ -277,7 +291,7 @@ const RELEASES = [
     artist: "Systile",
     type: "SINGLE",
     date: "2026-10-09",
-    cover: "https://f4.bcbits.com/img/a4223497134_10.jpg",
+    cover: "assets/images/uploads/know-your-buff-a4223497134-1024.webp",
     description: "UK BassやUKGなどBreakbeatベースのサウンドを軸に活動するプロデューサー/DJ、Systileによるシングル。",
     description_en: "A single by Systile, a producer/DJ working in breakbeat-based genres such as UK bass and UKG.",
     links: {
@@ -290,7 +304,7 @@ const RELEASES = [
     artist: "BINi, LESTONE",
     type: "SINGLE",
     date: "2026-09-18",
-    cover: "https://f4.bcbits.com/img/a0776529408_10.jpg",
+    cover: "assets/images/uploads/toma-a0776529408-1024.webp",
     description: "BINiとLESTONEによるコラボレーションシングル。",
     description_en: "A collaborative single by BINi and LESTONE.",
     links: {
@@ -303,7 +317,7 @@ const RELEASES = [
     artist: "areg",
     type: "SINGLE",
     date: "2026-09-04",
-    cover: "https://f4.bcbits.com/img/a0535533704_10.jpg",
+    cover: "assets/images/uploads/make-me-feel-a0535533704-1024.webp",
     description: "タイ拠点のプロデューサーaregによるシングル。",
     description_en: "A single by areg, a Thailand-based producer.",
     links: {
@@ -316,7 +330,7 @@ const RELEASES = [
     artist: "MTGD, Exodynamix",
     type: "SINGLE",
     date: "2026-08-22",
-    cover: "https://f4.bcbits.com/img/a1404172615_10.jpg",
+    cover: "assets/images/uploads/best-in-da-scene-a1404172615-1024.webp",
     description: "台湾拠点のMTGDとカナダ拠点のExodynamixによるコラボレーションシングル。フェスティバルTrapとHard Technoの二軸で攻めるハイブリッドな一曲。",
     description_en: "A collaborative single by Taiwan-based MTGD and Canada-based Exodynamix. A hybrid track that strikes on two fronts: festival trap and hard techno.",
     links: {
@@ -329,7 +343,7 @@ const RELEASES = [
     artist: "CRUX",
     type: "SINGLE",
     date: "2026-07-31",
-    cover: "https://f4.bcbits.com/img/a3182268385_10.jpg",
+    cover: "assets/images/uploads/jump-a3182268385-1024.webp",
     description: "グアム拠点のプロデューサーCRUXによるシングル。Bass Houseのエッジを効かせたトラック。",
     description_en: "A single by Guam-based producer CRUX. A track with a bass house edge.",
     links: {
@@ -342,7 +356,7 @@ const RELEASES = [
     artist: "Save Me The Trouble",
     type: "SINGLE",
     date: "2026-07-24",
-    cover: "https://f4.bcbits.com/img/a3187110929_10.jpg",
+    cover: "assets/images/uploads/mode-a3187110929-1024.webp",
     description: "UKスタイルを軸にBass Musicからハードコアジャングルまで幅広く手掛けるSave Me The Troubleによるシングル。Bass HouseとHard Technoのエッジを効かせたトラック。",
     description_en: "A single by Save Me The Trouble, who works across a wide range of styles from UK-rooted bass music to hardcore jungle. A track with an edge drawn from bass house and hard techno.",
     links: {
@@ -355,7 +369,7 @@ const RELEASES = [
     artist: "rejection & KO3 & yosumi",
     type: "SINGLE",
     date: "2026-07-17",
-    cover: "https://f4.bcbits.com/img/a0221164701_10.jpg",
+    cover: "assets/images/uploads/shadows-a0221164701-1024.webp",
     description: "rejection、KO3、yosumiが贈る日本語ボーカルEDM Trap。切なくも力強いメロディとヘヴィなベースサウンドが融合したメロディック・トラップアンセム。",
     description_en: "A Japanese-vocal EDM trap tune by rejection, KO3 and yosumi. A melodic trap anthem fusing bittersweet yet powerful melodies with heavyweight bass.",
     links: {
@@ -368,7 +382,7 @@ const RELEASES = [
     artist: "AKLA & LESTONE",
     type: "SINGLE",
     date: "2026-06-18",
-    cover: "https://f4.bcbits.com/img/a2818887799_10.jpg",
+    cover: "assets/images/uploads/hereitagain-a2818887799-1024.webp",
     description: "韓国拠点のAKLAとLESTONEによる、ミニマムかつアグレッシブな次世代Bass musicコラボトラック",
     description_en: "A next-generation bass music collaboration by South Korea-based AKLA and LESTONE — minimal yet aggressive.",
     links: {
@@ -707,7 +721,7 @@ const RELEASES = [
     artist: "rejection & KO3",
     type: "EP",
     date: "2024-07-26",
-    cover: "https://f4.bcbits.com/img/a3791259603_10.jpg",
+    cover: "assets/images/uploads/set-it-off-ep-a3791259603-1024.webp",
     description: "WE DIE YOUNGとUntitled Musicの合同リリースとして発表された、rejection & KO3による3曲入りEP。",
     description_en: "A 3-track EP by rejection & KO3, released jointly by WE DIE YOUNG and Untitled Music.",
     links: {
@@ -1304,6 +1318,29 @@ const EVENTS = [
    ------------------------------------------------------------ */
 const NEWS = [
   {
+    date: "2026-12-04",
+    category: "RELEASE",
+    title: "RAVEMODE vol.2 配信開始",
+    title_en: "RAVEMODE vol.2 Now Streaming",
+    body: "WE DIE YOUNGが送る次世代RAVEコンピ第2弾「RAVEMODE vol.2」がストリーミング配信開始。全11曲を収録。",
+    body_en: "\"RAVEMODE vol.2,\" the second installment of WE DIE YOUNG's next-generation RAVE compilation series, is now streaming. 11 tracks.",
+    link: "",
+    image: "assets/images/uploads/bc-a0331094160-1024.webp",
+    article: [
+      "2026年12月4日、WE DIE YOUNGのコンピレーションアルバム「RAVEMODE vol.2」が各ストリーミングサービスで配信開始されました。CDはDiverse Direct / TANO*C STOREで販売中です。",
+      "On December 4, 2026, WE DIE YOUNG’s compilation album “RAVEMODE vol.2” became available on all major streaming services. The CD is on sale at Diverse Direct / TANO*C STORE.",
+      "RAVE LIVES WITHIN\n秘められた全ての衝動を解放せよ！WE DIE YOUNGが送る次世代RAVEコンピ第2弾",
+      "RAVE LIVES WITHIN\nUnleash every hidden impulse! The second installment of WE DIE YOUNG's next-generation RAVE compilation series.",
+      "🎧 TRACKLIST\n01. Lactar1uz – Autograph\n02. SMWLAYY – Dread\n03. YUKIYANAGI – Parallel Motion\n04. crp. – knockin\n05. NGHTHYP – wh!stle\n06. Autodepth – DON'T CARE\n07. rejection – Ritual\n08. Vishnu Okuno – SUETALO\n09. The Herb Shop – LCDB\n10. ZiXS – FREE YOUR MIND\n11. NECROSiS – BADMAN\n\nARTWORK – kyasya\nMASTERING – rejection\nPRODUCER – rejection"
+    ],
+    articleLinks: [
+      { label: "LISTEN / STREAM", url: "https://www.submithub.com/link/ravemode-vol-2" },
+      { label: "Bandcamp", url: "https://wedieyoung.bandcamp.com/album/ravemode-vol-2" },
+      { label: "Diverse Direct", url: "https://www.diverse.direct/we-die-young/wdy-048/" },
+      { label: "TANO*C STORE", url: "https://www.tanocstore.net/shopdetail/000000004708/" }
+    ]
+  },
+  {
     date: "2026-11-27",
     category: "RELEASE",
     title: "WE DIE YOUNG vol.9 配信開始",
@@ -1311,7 +1348,7 @@ const NEWS = [
     body: "アジア最大のBass Musicコンピレーション第9弾「WE DIE YOUNG vol.9」がストリーミング配信開始。原点に立ち返り再構築された全17曲を収録。",
     body_en: "\"WE DIE YOUNG vol.9,\" the 9th installment of Asia's biggest bass music compilation series, is now streaming. 17 tracks, rebuilt from the ground up.",
     link: "",
-    image: "https://f4.bcbits.com/img/a1957999801_10.jpg",
+    image: "assets/images/uploads/we-die-young-vol-9-a1957999801-1024.webp",
     article: [
       "2026年11月27日、WE DIE YOUNGのレーベルコンピレーションアルバム「WE DIE YOUNG vol.9」が各ストリーミングサービスで配信開始されました。CDはDiverse Direct / TANO*C STOREで販売中です。",
       "On November 27, 2026, WE DIE YOUNG’s label compilation album “WE DIE YOUNG vol.9” became available on all major streaming services. The CD is on sale at Diverse Direct / TANO*C STORE.",
@@ -1334,7 +1371,7 @@ const NEWS = [
     body: "WE DIE YOUNGが送る次世代RAVEコンピ第2弾「RAVEMODE vol.2」が2026年10月25日リリース決定。全11曲を収録。CDはDiverse Direct / TANO*C STOREで予約受付中、Bandcampではデジタル予約を開始。",
     body_en: "\"RAVEMODE vol.2,\" the second installment of WE DIE YOUNG's next-generation RAVE compilation series, is set for release on October 25, 2026. 11 tracks. CD pre-orders are open at Diverse Direct / TANO*C STORE, and digital pre-orders are open on Bandcamp.",
     link: "",
-    image: "https://f4.bcbits.com/img/a0331094160_10.jpg",
+    image: "assets/images/uploads/bc-a0331094160-1024.webp",
     article: [
       "2026年10月25日、WE DIE YOUNGからコンピレーションアルバム「RAVEMODE vol.2」がリリースされることが決定し、予約受付を開始しました。",
       "WE DIE YOUNG announces the compilation album “RAVEMODE vol.2,” set for release on October 25, 2026. Pre-orders are now open.",
@@ -1358,7 +1395,7 @@ const NEWS = [
     body: "アジア最大のBass Musicコンピレーション第9弾「WE DIE YOUNG vol.9」が2026年10月25日リリース決定。原点に立ち返り再構築された全17曲を収録。CDはDiverse Direct / TANO*C STOREで予約受付中、Bandcampではデジタル予約を開始。",
     body_en: "The 9th installment of Asia's biggest bass music compilation series, \"WE DIE YOUNG vol.9,\" is set for release on October 25, 2026. 17 tracks, rebuilt from the ground up. CD pre-orders are open at Diverse Direct / TANO*C STORE, and digital pre-orders are open on Bandcamp.",
     link: "",
-    image: "https://f4.bcbits.com/img/a1957999801_10.jpg",
+    image: "assets/images/uploads/we-die-young-vol-9-a1957999801-1024.webp",
     article: [
       "2026年10月25日、WE DIE YOUNGからコンピレーションアルバム「WE DIE YOUNG vol.9」がリリースされることが決定し、予約受付を開始しました。",
       "WE DIE YOUNG announces the compilation album “WE DIE YOUNG vol.9,” set for release on October 25, 2026. Pre-orders are now open.",
@@ -1469,7 +1506,7 @@ const NEWS = [
     body: "BINiとLESTONEによるコラボレーションシングル「TOMA」をデジタルリリース。",
     body_en: "\"TOMA,\" a collaborative single by BINi and LESTONE, is out digitally.",
     link: "",
-    image: "https://f4.bcbits.com/img/a0776529408_10.jpg",
+    image: "assets/images/uploads/toma-a0776529408-1024.webp",
     article: [
       "2026年9月18日、BINiとLESTONEによるコラボレーションシングル「TOMA」がWE DIE YOUNGからデジタルリリースされました。",
       "On September 18, 2026, BINi and LESTONE released their collaborative single “TOMA” digitally from WE DIE YOUNG."
@@ -1512,7 +1549,7 @@ const NEWS = [
     body: "台湾拠点のMTGDとカナダ拠点のExodynamixによるコラボレーションシングル「Best In Da Scene」をデジタルリリース。フェスティバルTrapとHard Technoの二軸で攻めるハイブリッドな一曲。",
     body_en: "\"Best In Da Scene,\" a collaborative single by Taiwan-based MTGD and Canada-based Exodynamix, is out digitally. A hybrid track that strikes on two fronts: festival trap and hard techno.",
     link: "",
-    image: "https://f4.bcbits.com/img/a1404172615_10.jpg",
+    image: "assets/images/uploads/best-in-da-scene-a1404172615-1024.webp",
     article: [
       "2026年8月22日、MTGDとExodynamixによるコラボレーションシングル「Best In Da Scene」がWE DIE YOUNGからデジタルリリースされました。",
       "On August 22, 2026, MTGD and Exodynamix released their collaborative single “Best In Da Scene” digitally from WE DIE YOUNG.",
@@ -1591,7 +1628,7 @@ const NEWS = [
     body: "グアム拠点のプロデューサーCRUXのシングル「JUMP!」をデジタルリリース。Bass Houseのエッジを効かせたトラック。",
     body_en: "\"JUMP!,\" a single by Guam-based producer CRUX, is out digitally. A track with a bass house edge.",
     link: "",
-    image: "https://f4.bcbits.com/img/a3182268385_10.jpg",
+    image: "assets/images/uploads/jump-a3182268385-1024.webp",
     article: [
       "2026年7月31日、CRUXによるシングル「JUMP!」がWE DIE YOUNGからデジタルリリースされました。",
       "On July 31, 2026, CRUX released the single “JUMP!” digitally from WE DIE YOUNG.",
@@ -1644,7 +1681,7 @@ const NEWS = [
     body: "rejection、KO3、yosumiが贈る日本語ボーカルEDM Trap「SHADOWS」をデジタルリリース。切なくも力強いメロディとヘヴィなベースサウンドが融合したメロディック・トラップアンセム。",
     body_en: "\"SHADOWS,\" a Japanese-vocal EDM trap tune by rejection, KO3 and yosumi, is out digitally. A melodic trap anthem fusing bittersweet yet powerful melodies with heavyweight bass.",
     link: "",
-    image: "https://f4.bcbits.com/img/a0221164701_10.jpg",
+    image: "assets/images/uploads/shadows-a0221164701-1024.webp",
     article: [
       "2026年7月17日、rejection & KO3 & yosumiによるシングル「SHADOWS」がWE DIE YOUNGからデジタルリリースされました。",
       "On July 17, 2026, rejection, KO3 and yosumi released the single “SHADOWS” digitally from WE DIE YOUNG.",
@@ -1698,7 +1735,7 @@ const NEWS = [
     body: "韓国拠点のAKLAとLESTONEによるコラボシングル「HereItAgain」をデジタルリリース。ミニマムかつアグレッシブな次世代Bass musicトラック。",
     body_en: "A collaborative single \"HereItAgain\" by South Korea-based AKLA and LESTONE, out digitally. A minimal yet aggressive, next-generation bass music track.",
     link: "",
-    image: "https://f4.bcbits.com/img/a2818887799_10.jpg",
+    image: "assets/images/uploads/hereitagain-a2818887799-1024.webp",
     article: [
       "2026年6月18日、AKLA & LESTONEがWE DIE YOUNGからシングル「HereItAgain」をデジタルリリースしました。",
       "On June 18, 2026, AKLA & LESTONE released the single “HereItAgain” digitally from WE DIE YOUNG.",
@@ -1740,7 +1777,7 @@ const NEWS = [
     body: "WE DIE YOUNGの新コンセプト・コンピレーションアルバム「AFTERLIFE vol.1」がリリース。Future Bass / Wave / Garage等のメロディックなサウンドを軸にした全12曲収録。",
     body_en: "WE DIE YOUNG's new-concept compilation album \"AFTERLIFE vol.1\" is out. 12 tracks built around melodic sounds like Future Bass, Wave and Garage.",
     link: "",
-    image: "https://f4.bcbits.com/img/a0311867667_10.jpg",
+    image: "assets/images/uploads/afterlife-vol-1-a0311867667-1024.webp",
     article: [
       "2026年4月27日、WE DIE YOUNGの新コンセプト・コンピレーションアルバム「AFTERLIFE vol.1」がリリースされました。",
       "On April 27, 2026, WE DIE YOUNG released its new concept compilation album “AFTERLIFE vol.1”.",
@@ -1762,7 +1799,7 @@ const NEWS = [
     body: "レーベルコンピレーションアルバム「WE DIE YOUNG vol.8」がリリース。Trap / Dubstep / Bass House等のBass Musicを軸にした、日本発Trap/Bassコンピレーション第8弾。全16曲収録。",
     body_en: "The label compilation album \"WE DIE YOUNG vol.8\" is out. The 8th Japan-born Trap/Bass compilation, built around bass music like Trap, Dubstep and Bass House. 16 tracks.",
     link: "",
-    image: "https://f4.bcbits.com/img/a0656935817_10.jpg",
+    image: "assets/images/uploads/we-die-young-vol-8-a0656935817-1024.webp",
     article: [
       "2026年4月27日、WE DIE YOUNGのレーベルコンピレーションアルバム「WE DIE YOUNG vol.8」がリリースされました。",
       "On April 27, 2026, WE DIE YOUNG released its label compilation album “WE DIE YOUNG vol.8”.",
@@ -2253,7 +2290,7 @@ const NEWS = [
     body: "WE DIE YOUNGとUntitled Musicの合同リリースとして、rejection & KO3による3曲入りEP「SET IT OFF EP」をリリース。",
     body_en: "rejection & KO3 release the 3-track \"SET IT OFF EP\" as a joint release between WE DIE YOUNG and Untitled Music.",
     link: "",
-    image: "https://f4.bcbits.com/img/a3791259603_10.jpg",
+    image: "assets/images/uploads/set-it-off-ep-a3791259603-1024.webp",
     article: [
       "2024年7月26日、WE DIE YOUNGとUntitled Musicの合同リリースとして、rejection & KO3による「SET IT OFF EP」がリリースされました。",
       "On July 26, 2024, rejection & KO3 released “SET IT OFF EP” as a joint release between WE DIE YOUNG and Untitled Music.",
@@ -2311,8 +2348,8 @@ const ARTISTS = {
   featured: [
     {
       name: "vishnu okuno",
-      works: "11作品参加",
-      works_en: "11 releases",
+      works: "12作品参加",
+      works_en: "12 releases",
       location: "Japan",
       bio: "WE DIE YOUNGの中心メンバー。エモーショナルなメロディとモダンなTrap/Bassを融合させたサウンドで、コンピレーションvol.2以降の常連として活躍。アルバム『ANGELvoid』も発表している。",
       bio_en: "A core member of WE DIE YOUNG. With a sound fusing emotional melodies and modern Trap/Bass, he has been a regular since compilation vol.2. He has also released the album ANGELvoid.",
@@ -2326,8 +2363,8 @@ const ARTISTS = {
     },
     {
       name: "The Herb Shop",
-      works: "10作品参加",
-      works_en: "10 releases",
+      works: "11作品参加",
+      works_en: "11 releases",
       location: "Japan",
       bio: "ハウスビートを軸に、サブカルチャーとベースミュージックの感性を併せ持つ日本のProducer/DJ。vol.1から長く参加し、EP『IRIS/CTRL』もリリース。幅広い質感のサウンドを操る。",
       bio_en: "A Japanese producer/DJ who pairs house beats with a sensibility spanning subculture and bass music. A long-time contributor since vol.1, he also released the EP IRIS/CTRL, handling a wide range of sonic textures.",
@@ -2341,8 +2378,8 @@ const ARTISTS = {
     },
     {
       name: "crp.",
-      works: "9作品参加",
-      works_en: "9 releases",
+      works: "10作品参加",
+      works_en: "10 releases",
       location: "Japan",
       bio: "札幌拠点のProducer/DJ。中毒性のあるフックとアンビエント、心地よいグルーヴが持ち味。vol.3以降コンスタントに参加し、レーベルを支える存在のひとり。",
       bio_en: "A Sapporo-based producer/DJ known for addictive hooks, ambience and a comfortable groove. A steady contributor since vol.3 and one of the pillars supporting the label.",
@@ -2378,7 +2415,7 @@ const ARTISTS = {
       location: "Japan",
       bio: "日本のProducer/DJ。ハウスビートを軸に、Bass Musicのトレンドをハイブリッドに取り入れている。vol.4以降の常連で、ライブでもレーベルの核を担う一人。",
       bio_en: "A Japanese producer/DJ who builds on house beats while hybridizing the latest bass music trends. A regular since vol.4 and one of the label's core members on stage as well.",
-      photo: "https://f4.bcbits.com/img/0044639769_10.jpg",
+      photo: "assets/images/uploads/bc-0044639769-1024.webp",
       socials: {
         instagram:  "https://www.instagram.com/ko3_untitled/",
         x:          "https://twitter.com/KO3_untitled",
@@ -2436,6 +2473,21 @@ const ARTISTS = {
       }
     },
     {
+      name: "ZiXS",
+      works: "6作品参加",
+      works_en: "6 releases",
+      location: "Thailand",
+      bio: "タイ出身のEDMプロデューサー。vol.5以降のコンピレーションに参加し、シングル『One More』も発表。Dubstep出身の重厚なBassが持ち味。",
+      bio_en: "An EDM producer from Thailand. Featured on compilations since vol.5, he also released the single One More. His signature is heavyweight, Dubstep-rooted bass.",
+      photo: "assets/images/artists/zixs.jpg",
+      socials: {
+        instagram:  "https://www.instagram.com/zixss_bloomii/",
+        x:          "https://x.com/ZiXS_BLOOMii",
+        soundcloud: "https://soundcloud.com/zixsszixss",
+        spotify:    "https://open.spotify.com/artist/2iyx25FsDfapixzrY9c8Bf"
+      }
+    },
+    {
       name: "Ruxxi",
       works: "5作品参加",
       works_en: "5 releases",
@@ -2464,21 +2516,6 @@ const ARTISTS = {
         x:          "https://x.com/mahziel_",
         soundcloud: "https://soundcloud.com/mahziel",
         spotify:    "https://open.spotify.com/artist/7LV8r3cwTq4dDUkt3Sex5p"
-      }
-    },
-    {
-      name: "ZiXS",
-      works: "5作品参加",
-      works_en: "5 releases",
-      location: "Thailand",
-      bio: "タイ出身のEDMプロデューサー。vol.5以降のコンピレーションに参加し、シングル『One More』も発表。Dubstep出身の重厚なBassが持ち味。",
-      bio_en: "An EDM producer from Thailand. Featured on compilations since vol.5, he also released the single One More. His signature is heavyweight, Dubstep-rooted bass.",
-      photo: "assets/images/artists/zixs.jpg",
-      socials: {
-        instagram:  "https://www.instagram.com/zixss_bloomii/",
-        x:          "https://x.com/ZiXS_BLOOMii",
-        soundcloud: "https://soundcloud.com/zixsszixss",
-        spotify:    "https://open.spotify.com/artist/2iyx25FsDfapixzrY9c8Bf"
       }
     },
     {
@@ -2534,21 +2571,21 @@ const ARTISTS = {
   /* ★ 名前と参加数（または代表作）のみ。多い順 → 名前順 */
   roster: [
     { name: "rejection",      note: "Owner / 全コンピ" },
-    { name: "vishnu okuno",   note: "11作品" },
-    { name: "The Herb Shop",  note: "10作品" },
-    { name: "crp.",           note: "9作品" },
+    { name: "vishnu okuno",   note: "12作品" },
+    { name: "The Herb Shop",  note: "11作品" },
+    { name: "crp.",           note: "10作品" },
     { name: "Redsign",        note: "8作品" },
     { name: "KO3",            note: "8作品" },
     { name: "Exodynamix",     note: "7作品" },
     { name: "MTGD",           note: "7作品" },
     { name: "ECLAIR",         note: "6作品" },
+    { name: "ZiXS",           note: "6作品" },
     { name: "Ruxxi",          note: "5作品" },
     { name: "mahziel",        note: "5作品" },
-    { name: "ZiXS",           note: "5作品" },
     { name: "sh0wtime",       note: "5作品" },
     { name: "Douji Wiix",     note: "5作品" },
+    { name: "SMWLAYY",        note: "5作品" },
     { name: "REXY=DEXY",      note: "4作品" },
-    { name: "SMWLAYY",        note: "4作品" },
     { name: "Xeno",           note: "4作品" },
     { name: "Aiyru",          note: "3作品" },
     { name: "yadosan",        note: "3作品" },
@@ -2558,6 +2595,7 @@ const ARTISTS = {
     { name: "MOSHIMOSH",      note: "3作品" },
     { name: "LAGnaf",         note: "3作品" },
     { name: "ARKI",           note: "3作品" },
+    { name: "Lactar1uz",      note: "3作品" },
     { name: "21SWINGS",       note: "2作品" },
     { name: "crayvxn",        note: "2作品" },
     { name: "ZxNX",           note: "2作品" },
@@ -2572,8 +2610,10 @@ const ARTISTS = {
     { name: "SiZZ",           note: "2作品（旧SIZ）" },
     { name: "yosumi",         note: "2作品" },
     { name: "LESTONE",        note: "2作品" },
-    { name: "Lactar1uz",      note: "2作品" },
     { name: "Save Me The Trouble", note: "2作品" },
+    { name: "Autodepth",      note: "2作品" },
+    { name: "NECROSiS",       note: "2作品" },
+    { name: "NGHTHYP",        note: "2作品" },
     { name: "Systile",        note: "Know Your Buff" },
     { name: "BINi",           note: "TOMA" },
     { name: "areg",           note: "MAKE ME FEEL" },
@@ -2599,15 +2639,12 @@ const ARTISTS = {
     { name: "tion",           note: "vol.5" },
     { name: "crowit.",        note: "vol.5" },
     { name: "lixxy",          note: "vol.5" },
-    { name: "Autodepth",      note: "vol.6" },
     { name: "Leonardo",       note: "vol.6" },
     { name: "icesawder",      note: "vol.7" },
     { name: "moyu",           note: "vol.7" },
     { name: "BHM",            note: "vol.7" },
     { name: "SineVorteX",     note: "vol.7" },
     { name: "senjou",         note: "vol.7" },
-    { name: "NECROSiS",       note: "RAVEMODE vol.1" },
-    { name: "NGHTHYP",        note: "RAVEMODE vol.1" },
     { name: "morethanahalf",  note: "vol.8" },
     { name: "Tsuyoshi A.",    note: "AFTERLIFE vol.1" },
     { name: "Renge",          note: "AFTERLIFE vol.1" },
@@ -2621,6 +2658,7 @@ const ARTISTS = {
     { name: "NEON",           note: "vol.9" },
     { name: "Rizpect",        note: "vol.9" },
     { name: "phosxdraw",      note: "vol.9" },
-    { name: "idreamu",        note: "vol.9" }
+    { name: "idreamu",        note: "vol.9" },
+    { name: "YUKIYANAGI",     note: "RAVEMODE vol.2" }
   ]
 };

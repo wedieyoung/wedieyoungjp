@@ -74,6 +74,8 @@
   // 画面のUI文言（ボタン・ラベル・空欄メッセージ等）の日英辞書
   const UI = {
     ja: {
+      "catalog-summary": "{year}年から{count}作品",
+      "catalog-all": "全作品を見る →",
       "note-featured": "4作品以上に参加したアーティスト",
       "note-roster": "これまで参加した全アーティスト",
       "form-category": "お問い合わせ種別",
@@ -111,6 +113,8 @@
       "subj-license": "ライセンス相談", "subj-other": "お問い合わせ"
     },
     en: {
+      "catalog-summary": "{count} releases since {year}",
+      "catalog-all": "VIEW ALL →",
       "note-featured": "Artists featured on 4+ releases",
       "note-roster": "Every artist who has taken part so far",
       "form-category": "Inquiry type",
@@ -230,7 +234,7 @@
 
   const sortedReleases = [...RELEASES].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
-  // HOME: フィーチャード（最新1作）＋ 最新3件グリッド
+  // HOME: フィーチャード（最新1作）
   if (sortedReleases.length) {
     const f = sortedReleases[0];
     $("#featured-cover").src = f.cover;
@@ -240,9 +244,160 @@
     $("#featured-desc").textContent = t(f, "description") || "";
     $("#featured-links").innerHTML = linkBtns(f.links);
   }
-  $("#home-releases").innerHTML =
-    sortedReleases.slice(0, 3).map(releaseCard).join("") ||
-    `<p class="empty">${ui("releases-soon")}</p>`;
+  // ホームを初めて開いたときだけ、作品カードと静止した粒子を生成する。
+  const initCatalog = () => {
+    const stage = $("#catalog");
+    const pin = $(".catalog__pin", stage);
+    const reel = $(".catalog__reel", stage);
+    const track = $(".catalog__track", stage);
+    const year = $(".catalog__year", stage);
+    const bar = $(".catalog__progress", stage);
+    const blur = $("#catalog-blur feGaussianBlur", stage);
+    const items = [...sortedReleases].reverse();
+    stage.style.setProperty("--n", items.length);
+    if (!items.length) {
+      $(".catalog__summary", stage).textContent = ui("releases-soon");
+      return () => {};
+    }
+    year.textContent = items[0].date.slice(0, 4);
+    $(".catalog__summary", stage).textContent = ui("catalog-summary")
+      .replace("{count}", items.length).replace("{year}", year.textContent);
+    track.innerHTML = items.map(r => `
+      <li class="catalog__card">
+        <a href="${esc(r.links.stream || r.links.bandcamp || r.links.gumroad)}" target="_blank" rel="noopener">
+          <span class="catalog__cover"><img src="${esc(r.cover)}" alt="${esc(r.title)} — ${esc(r.artist)}" loading="lazy" decoding="async"></span>
+          <span class="catalog__title">${esc(r.title)}</span>
+          <span class="catalog__artist">${esc(r.artist)}</span>
+        </a>
+      </li>`).join("");
+    const cards = Array.from(track.children);
+    const images = cards.map(card => $("img", card));
+    let preloadCenter = -1;
+    const preloadNearby = index => {
+      if (index === preloadCenter) return;
+      preloadCenter = index;
+      const end = Math.min(images.length - 1, index + 8);
+      for (let i = Math.max(0, index - 8); i <= end; i++) {
+        if (images[i].loading !== "eager") images[i].loading = "eager";
+      }
+    };
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      const noise = ctx.createImageData(128, 128);
+      for (let i = 0; i < noise.data.length; i += 4) {
+        noise.data[i] = noise.data[i + 1] = noise.data[i + 2] = Math.random() * 255;
+        noise.data[i + 3] = 255;
+      }
+      ctx.putImageData(noise, 0, 0);
+      pin.style.setProperty("--catalog-grain", `url("${canvas.toDataURL()}")`);
+    }
+
+    const mobile = matchMedia("(max-width: 767px)");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const hover = matchMedia("(hover: hover)");
+    const clamp = value => Math.max(0, Math.min(1, value));
+    let centers, travel, focus, width, reelLeft, halfCard;
+    let active = false, frame = 0, previousX = null, velocity = 0;
+    const measure = () => {
+      width = window.innerWidth;
+      focus = width * (mobile.matches ? .5 : .55);
+      reelLeft = reel.offsetLeft;
+      halfCard = cards[0].offsetWidth / 2;
+      // 変形前の中心を保存し、スクロール中のカード別レイアウト測定を避ける。
+      centers = cards.map(card => card.offsetLeft + halfCard);
+      travel = centers[centers.length - 1] - centers[0];
+      previousX = null;
+      velocity = 0;
+    };
+
+    const draw = () => {
+      const rect = stage.getBoundingClientRect();
+      const p = clamp(-rect.top / Math.max(1, rect.height - innerHeight));
+      const k = clamp((p - .04) / .92);
+      const x = focus - reelLeft - centers[0] - travel * k;
+      const moved = x !== previousX;
+      velocity += ((previousX === null ? 0 : x - previousX) - velocity) * .2;
+      previousX = x;
+      const b = !mobile.matches && hover.matches && !reduce.matches
+        ? Math.min(6, Math.abs(velocity) * .18) : 0;
+      const deviation = b >= .4 ? `${b.toFixed(2)} 0` : "0 0";
+      const blurChanged = blur.getAttribute("stdDeviation") !== deviation;
+      if (blurChanged) blur.setAttribute("stdDeviation", deviation);
+      if (moved || blurChanged) {
+        track.style.transform = `translate3d(${x}px, 0, 0)`;
+        bar.style.transform = `scaleX(${k})`;
+        let nearest = 0, best = Infinity;
+        cards.forEach((card, i) => {
+          const center = reelLeft + centers[i] + x;
+          const off = (center - focus) / width;
+          const a = clamp(Math.abs(off) * 1.6);
+          const scale = 1 - a * .1;
+          if (moved) {
+            card.style.opacity = 1 - a * .6;
+            card.style.transform = `scale(${scale})`;
+            images[i].style.transform = reduce.matches ? "" : `translate3d(${-40 * off}px, 0, 0) scale(1.12)`;
+          }
+          const visible = center + halfCard * scale > reelLeft && center - halfCard * scale < width;
+          card.style.filter = b >= .4 && visible ? "url(#catalog-blur)" : "";
+          if (Math.abs(off) < best) {
+            best = Math.abs(off);
+            nearest = i;
+          }
+        });
+        preloadNearby(nearest);
+        const nextYear = items[nearest].date.slice(0, 4);
+        if (year.textContent !== nextYear) year.textContent = nextYear;
+      }
+      frame = requestAnimationFrame(draw);
+    };
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      velocity = 0;
+      previousX = null;
+      blur.setAttribute("stdDeviation", "0 0");
+      cards.forEach(card => card.style.removeProperty("filter"));
+    };
+    const observer = new IntersectionObserver(entries => {
+      if (!active) return;
+      if (entries[entries.length - 1].isIntersecting) {
+        if (preloadCenter === -1) preloadNearby(0);
+        if (!frame) frame = requestAnimationFrame(draw);
+      } else if (frame) stop();
+    }, { rootMargin: "100% 0px" });
+
+    track.addEventListener("focusin", event => {
+      if (!active || !event.target.matches("a:focus-visible")) return;
+      const i = cards.indexOf(event.target.closest("li"));
+      const k = travel ? (centers[i] - centers[0]) / travel : 0;
+      const rect = stage.getBoundingClientRect();
+      // ブラウザがフォーカス先を表示するために動かした内側のスクロールも戻す。
+      pin.scrollLeft = pin.scrollTop = 0;
+      window.scrollTo({ top: scrollY + rect.top + (.04 + .92 * k) * (rect.height - innerHeight), behavior: "instant" });
+    });
+
+    return enabled => {
+      if (enabled === active) return;
+      active = enabled;
+      if (enabled) {
+        measure();
+        window.addEventListener("resize", measure);
+        reduce.addEventListener("change", measure);
+        hover.addEventListener("change", measure);
+        observer.observe(stage);
+      } else {
+        observer.disconnect();
+        window.removeEventListener("resize", measure);
+        reduce.removeEventListener("change", measure);
+        hover.removeEventListener("change", measure);
+        stop();
+      }
+    };
+  };
+  let setCatalogActive;
 
   // HOME: VIDEO（YouTube埋め込み）
   // 各種YouTube URL形式から動画IDを取り出す（watch?v= / youtu.be/ / embed/ / shorts/）
@@ -672,6 +827,8 @@
     const hash = (location.hash || "#home").replace("#", "");
     const page = pages.includes(hash) ? hash : "home";
     $$(".page").forEach((p) => p.classList.toggle("active", p.id === `page-${page}`));
+    if (page === "home" && !setCatalogActive) setCatalogActive = initCatalog();
+    setCatalogActive?.(page === "home");
     $$(".nav-links a").forEach((a) =>
       a.classList.toggle("current", a.getAttribute("href") === `#${page}`)
     );

@@ -90,7 +90,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=2026072402">
+  <link rel="stylesheet" href="css/style.css?v=2026120401">
 </head>
 <body>
 
@@ -201,15 +201,23 @@
       </section>
     </div>
 
-    <div class="wrap">
-      <section class="home-section">
-        <div class="section-bar">
-          <h2 class="h-section">Latest Releases</h2>
-          <a href="#releases">VIEW ALL →</a>
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog__pin">
+        <div class="catalog__intro">
+          <h2 class="h-section" id="catalog-title">Catalog</h2>
+          <p class="catalog__year"></p>
+          <p class="catalog__summary"></p>
+          <a class="catalog__all" href="#releases" data-i18n="catalog-all">VIEW ALL →</a>
         </div>
-        <div class="release-grid" id="home-releases"></div>
-      </section>
-    </div>
+        <div class="catalog__reel">
+          <ol class="catalog__track" role="list"></ol>
+          <div class="catalog__progress" aria-hidden="true"></div>
+        </div>
+        <svg width="0" height="0" aria-hidden="true" focusable="false">
+          <defs><filter id="catalog-blur" x="-10%" width="120%"><feGaussianBlur stdDeviation="0 0"/></filter></defs>
+        </svg>
+      </div>
+    </section>
 
     <!-- VIDEO（YouTube埋め込み。動画URLは js/data.js の SITE.featuredVideo で変更） -->
     <section class="video-section">
@@ -401,7 +409,7 @@
   </footer>
 
   <!-- ★ コンテンツはすべて js/data.js を編集して更新します -->
-  <script src="js/data.js?v=2026112701"></script>
-  <script src="js/main.js?v=2026112701"></script>
+  <script src="js/data.js?v=2026120501"></script>
+  <script src="js/main.js?v=2026120501"></script>
 </body>
 </html>
