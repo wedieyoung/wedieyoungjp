@@ -74,10 +74,11 @@
   // 画面のUI文言（ボタン・ラベル・空欄メッセージ等）の日英辞書
   const UI = {
     ja: {
-      "catalog-summary": "{year}年から{count}作品",
       "catalog-all": "全作品を見る →",
-      "note-featured": "4作品以上に参加したアーティスト",
-      "note-roster": "これまで参加した全アーティスト",
+      "view-all": "すべて見る →",
+      "tab-upcoming": "これから",
+      "tab-archive": "過去",
+      "filter-all": "すべて",
       "form-category": "お問い合わせ種別",
       "form-opt-demo": "デモ応募（Demo Submission）",
       "form-opt-booking": "出演依頼（Booking）",
@@ -104,7 +105,7 @@
       "tickets": "チケット",
       "tickets-under18": "チケット（UNDER18）",
       "tickets-ra": "チケット（RA）",
-      "aftermovie": "▶ アフタームービー",
+      "aftermovie": "アフタームービー",
       "sent-ok": "送信しました。返信をお待ちください。",
       "sent-fail": "送信に失敗しました。時間をおいて再度お試しください。",
       "sent-fail-mail": "送信に失敗しました。メールでご連絡ください。",
@@ -113,10 +114,11 @@
       "subj-license": "ライセンス相談", "subj-other": "お問い合わせ"
     },
     en: {
-      "catalog-summary": "{count} releases since {year}",
-      "catalog-all": "VIEW ALL →",
-      "note-featured": "Artists featured on 4+ releases",
-      "note-roster": "Every artist who has taken part so far",
+      "catalog-all": "View all →",
+      "view-all": "View all →",
+      "tab-upcoming": "Upcoming",
+      "tab-archive": "Archive",
+      "filter-all": "All",
       "form-category": "Inquiry type",
       "form-opt-demo": "Demo Submission",
       "form-opt-booking": "Booking",
@@ -138,12 +140,12 @@
       "events-none-past": "No past events yet",
       "news-none": "No news yet",
       "artists-soon": "Coming soon",
-      "view-report": "VIEW REPORT",
-      "read-more": "READ MORE →",
+      "view-report": "View report",
+      "read-more": "Read more →",
       "tickets": "Tickets",
       "tickets-under18": "Tickets (Under 18)",
       "tickets-ra": "Tickets (RA)",
-      "aftermovie": "▶ AFTERMOVIE",
+      "aftermovie": "Aftermovie",
       "sent-ok": "Message sent. We'll be in touch soon.",
       "sent-fail": "Failed to send. Please try again later.",
       "sent-fail-mail": "Failed to send. Please reach us by email.",
@@ -190,12 +192,26 @@
     return `${y}.${m}.${d}`;
   };
 
+  // data.jsの英大文字の種別（COMPILATION等）を表示用に整える。EP等の2文字略語はそのまま
+  const typeLabel = (s) => {
+    const v = String(s || "");
+    return v.length <= 2 ? v : v.charAt(0) + v.slice(1).toLowerCase();
+  };
+
+  // リンクのキー名（stream / buy cd / x 等）→ ボタンに出す表記
+  const LINK_LABELS = {
+    stream: "Stream", bandcamp: "Bandcamp", gumroad: "Gumroad", "buy cd": "Buy CD",
+    x: "X", instagram: "Instagram", youtube: "YouTube", spotify: "Spotify",
+    discord: "Discord", store: "Store", soundcloud: "SoundCloud"
+  };
+  const linkLabel = (k) => LINK_LABELS[String(k).toLowerCase()] || typeLabel(k);
+
   const linkBtns = (links) =>
     Object.entries(links || {})
       .filter(([, url]) => url)
       .map(
         ([name, url]) =>
-          `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`
+          `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(linkLabel(name))}</a>`
       )
       .join("");
 
@@ -209,21 +225,12 @@
   setMeta('meta[property="og:image"]', SITE.siteUrl.replace(/\/$/, "") + "/assets/images/ogp.png");
   setMeta('meta[name="twitter:image"]', SITE.siteUrl.replace(/\/$/, "") + "/assets/images/ogp.png");
 
-  /* ---------- ヒーロー ---------- */
-  $("#hero-sub").textContent = t(SITE, "taglineSub");
-  const tagline = t(SITE, "tagline");
-  const tg = tagline.split("—");
-  $("#hero-tagline").innerHTML =
-    tg.length > 1
-      ? `<em>${esc(tg[0].trim())}</em> — ${esc(tg.slice(1).join("—").trim())}`
-      : esc(tagline);
-
   /* ---------- リリース描画 ---------- */
   const releaseCard = (r) => `
     <article class="release-card reveal">
       <div class="release-cover"><img src="${esc(r.cover)}" alt="${esc(r.title)} — ${esc(r.artist)}" loading="lazy"></div>
       <div class="release-body">
-        <span class="tag t-${esc((r.type || "").toLowerCase())}">${esc(r.type)}</span>
+        <span class="tag">${esc(typeLabel(r.type))}</span>
         <h3 class="release-title">${esc(r.title)}</h3>
         <p class="release-artist">${esc(r.artist)}</p>
         <p class="release-date">${fmtDate(r.date)}</p>
@@ -240,7 +247,7 @@
     $("#featured-cover").src = f.cover;
     $("#featured-cover").alt = `${f.title} — ${f.artist}`;
     $("#featured-title").textContent = f.title;
-    $("#featured-artist").innerHTML = `<b>${esc(f.artist)}</b> &nbsp;/&nbsp; ${esc(f.type)} &nbsp;/&nbsp; ${fmtDate(f.date)}`;
+    $("#featured-artist").innerHTML = `<b>${esc(f.artist)}</b> &nbsp;/&nbsp; ${esc(typeLabel(f.type))} &nbsp;/&nbsp; ${fmtDate(f.date)}`;
     $("#featured-desc").textContent = t(f, "description") || "";
     $("#featured-links").innerHTML = linkBtns(f.links);
   }
@@ -255,13 +262,8 @@
     const blur = $("#catalog-blur feGaussianBlur", stage);
     const items = [...sortedReleases].reverse();
     stage.style.setProperty("--n", items.length);
-    if (!items.length) {
-      $(".catalog__summary", stage).textContent = ui("releases-soon");
-      return () => {};
-    }
+    if (!items.length) return () => {};
     year.textContent = items[0].date.slice(0, 4);
-    $(".catalog__summary", stage).textContent = ui("catalog-summary")
-      .replace("{count}", items.length).replace("{year}", year.textContent);
     track.innerHTML = items.map(r => `
       <li class="catalog__card">
         <a href="${esc(r.links.stream || r.links.bandcamp || r.links.gumroad)}" target="_blank" rel="noopener">
@@ -431,7 +433,7 @@
 
   const types = ["ALL", ...new Set(RELEASES.map((r) => r.type).filter(Boolean))];
   $("#release-filters").innerHTML = types
-    .map((t, i) => `<button class="${i === 0 ? "on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`)
+    .map((t, i) => `<button class="${i === 0 ? "on" : ""}" data-type="${esc(t)}">${esc(t === "ALL" ? ui("filter-all") : typeLabel(t))}</button>`)
     .join("");
   $$("#release-filters button").forEach((b) =>
     b.addEventListener("click", () => {
@@ -453,7 +455,7 @@
       <div>
         <p class="event-date-big">${fmtDate(e.date)}${t(e, "timeNote") ? ` / ${esc(t(e, "timeNote"))}` : ""}</p>
         <h3 class="event-name">${esc(e.name)}</h3>
-        <div class="event-meta"><span><b>VENUE</b> — ${esc(t(e, "venue"))}</span></div>
+        <p class="event-meta">${esc(t(e, "venue"))}</p>
         <div class="event-lineup">${(e.lineup || []).map((n) => `<span>${esc(n)}</span>`).join("")}</div>
         ${!isPast && e.ticketUrl ? `<a class="btn" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">${ui("tickets")}</a>` : ""}
         ${!isPast && e.ticketUrlUnder18 ? `<a class="btn ghost" href="${esc(e.ticketUrlUnder18)}" target="_blank" rel="noopener">${ui("tickets-under18")}</a>` : ""}
@@ -631,7 +633,7 @@
     return `
     <article class="news-item reveal">
       <span class="news-date">${fmtDate(n.date)}</span>
-      <span class="news-cat">${esc(n.category)}</span>
+      <span class="news-cat">${esc(typeLabel(n.category))}</span>
       ${thumb}
       <div class="news-main">
         <h3 class="news-title">${esc(t(n, "title"))}</h3>
@@ -649,7 +651,7 @@
   /* ---------- ニュース記事モーダル（旧サイトの記事本文） ---------- */
   const openNewsModal = (n, trigger) => {
     $("#event-modal-body").innerHTML = `
-      <p class="event-date-big">${fmtDate(n.date)} — ${esc(n.category)}</p>
+      <p class="event-date-big">${fmtDate(n.date)} — ${esc(typeLabel(n.category))}</p>
       <h2 class="em-title" id="em-title">${esc(t(n, "title"))}</h2>
       ${n.image ? `<figure class="em-cover"><img src="${esc(n.image)}" alt="${esc(t(n, "title"))}" loading="lazy"></figure>` : ""}
       ${newsArticle(n).map((p) =>
@@ -678,12 +680,6 @@
   });
 
   /* ---------- About描画 ---------- */
-  const aboutLead = t(ABOUT, "lead");
-  const leadWords = aboutLead.split(" ");
-  $("#about-lead").innerHTML =
-    leadWords.length > 1
-      ? `${esc(leadWords.slice(0, -1).join(" "))} <span class="accent">${esc(leadWords.at(-1))}</span>`
-      : esc(aboutLead);
   $("#about-text").innerHTML = (t(ABOUT, "paragraphs") || []).map((p) => `<p>${esc(p)}</p>`).join("");
   $("#about-pillars").innerHTML = ABOUT.pillars
     .map((p) => `<div class="pillar reveal"><h3>${esc(t(p, "title"))}</h3><p>${esc(t(p, "text"))}</p></div>`)
@@ -718,11 +714,7 @@
       return `<div class="${cls} has-photo"><img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy"${pos}></div>`;
     }
     const letters = (a.name.match(/[A-Za-z0-9]/g) || [a.name[0] || "?"]).slice(0, 2).join("").toUpperCase();
-    let hash = 0;
-    for (let i = 0; i < a.name.length; i++) hash = (hash * 31 + a.name.charCodeAt(i)) >>> 0;
-    const hue = hash % 360;
-    const style = `--h:${hue}`;
-    return `<div class="${cls} is-initials" style="${style}"><span>${esc(letters)}</span></div>`;
+    return `<div class="${cls} is-initials"><span>${esc(letters)}</span></div>`;
   };
 
   // ロスターの参加数ラベルを英語表示に変換（"10作品" → "10 releases" など）
@@ -743,7 +735,6 @@
       $("#artist-owner").innerHTML = `
         ${artistAvatar(o, "owner-photo")}
         <div class="owner-info reveal">
-          <span class="eyebrow">${esc(t(o, "role") || "Founder")}</span>
           <h3 class="owner-name">${esc(o.name)}</h3>
           ${t(o, "location") ? `<p class="artist-meta">${esc(t(o, "location"))}${t(o, "works") ? ` &nbsp;/&nbsp; ${esc(t(o, "works"))}` : ""}</p>` : ""}
           ${t(o, "bio") ? `<p class="owner-bio">${esc(t(o, "bio"))}</p>` : ""}
@@ -868,7 +859,7 @@
     intro.style.display = "none";
   } else {
     sessionStorage.setItem("wdy-intro", "1");
-    setTimeout(() => intro.classList.add("done"), 1150);
+    setTimeout(() => intro.classList.add("done"), 600);
   }
 
   /* ---------- スクロール進捗バー ---------- */
@@ -881,79 +872,6 @@
   };
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  /* ---------- ヒーロー: ベースウェーブ・キャンバス ---------- */
-  (function initHeroCanvas() {
-    const cv = $("#hero-canvas");
-    if (!cv || reducedMotion) return;
-    const ctx = cv.getContext("2d");
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    let w, h, t = 0, raf = null;
-
-    const resize = () => {
-      w = cv.width = cv.offsetWidth * dpr;
-      h = cv.height = cv.offsetHeight * dpr;
-    };
-    resize();
-    addEventListener("resize", resize);
-
-    const waves = [
-      { c: "rgba(255,42,60,.55)",  amp: 26, f: .0035, sp: .035, y: .80 },
-      { c: "rgba(123,91,255,.38)", amp: 38, f: .0024, sp: .024, y: .835 },
-      { c: "rgba(56,197,255,.22)", amp: 18, f: .0048, sp: .05,  y: .865 },
-    ];
-    const dust = Array.from({ length: 70 }, () => ({
-      x: Math.random(), y: Math.random(),
-      v: .0004 + Math.random() * .0012,
-      s: Math.random() * 1.5 + .5,
-      o: Math.random() * .3 + .08,
-    }));
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      // ベースライン（オシロスコープ風の波）
-      waves.forEach((wv) => {
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 5 * dpr) {
-          const env = 1 + Math.sin(t * .01 + x * .0006) * .6; // うねりの強弱
-          const y = h * wv.y + Math.sin(x * wv.f / dpr + t * wv.sp) * wv.amp * dpr * env;
-          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = wv.c;
-        ctx.lineWidth = 1.2 * dpr;
-        ctx.stroke();
-      });
-      // 上昇するダスト粒子
-      dust.forEach((p) => {
-        p.y -= p.v;
-        if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-        ctx.fillStyle = `rgba(242,242,239,${p.o})`;
-        ctx.fillRect(p.x * w, p.y * h, p.s * dpr, p.s * dpr);
-      });
-      t++;
-      raf = requestAnimationFrame(draw);
-    }
-
-    // 画面内にある時だけ描画（パフォーマンス対策）
-    // ※表示時にresize()し直す: 初期化時はページが非表示でサイズ0のため
-    new IntersectionObserver((es) =>
-      es.forEach((e) => {
-        if (e.isIntersecting) { resize(); if (!raf) draw(); }
-        else if (raf) { cancelAnimationFrame(raf); raf = null; }
-      })
-    ).observe(cv);
-  })();
-
-  /* ---------- ヒーロー: マウスパララックス（PCのみ・控えめ） ---------- */
-  if (!reducedMotion && matchMedia("(pointer: fine)").matches) {
-    const core = $("#hero-core");
-    addEventListener("mousemove", (e) => {
-      if (!core.closest(".page.active")) return;
-      const dx = (e.clientX / innerWidth - 0.5) * 10;
-      const dy = (e.clientY / innerHeight - 0.5) * 6;
-      core.style.transform = `translate(${dx}px, ${dy}px)`;
-    }, { passive: true });
-  }
 
   route();
 })();

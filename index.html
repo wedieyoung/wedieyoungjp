@@ -90,7 +90,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=2026120401">
+  <link rel="stylesheet" href="css/style.css?v=2026120901">
 </head>
 <body>
 
@@ -101,19 +101,19 @@
     </a>
     <div class="nav-cluster">
       <div class="nav-links" id="nav-links">
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#artists">ARTISTS</a>
-        <a href="#releases">RELEASES</a>
-        <a href="#events">EVENTS</a>
-        <a href="#news">NEWS</a>
-        <a href="#contact">CONTACT</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#artists">Artists</a>
+        <a href="#releases">Releases</a>
+        <a href="#events">Events</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
       </div>
       <!-- 言語切替ボタン（日本語 / 英語） -->
       <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Language / 言語切替">
         <span data-lang="ja">JP</span><span class="sep" aria-hidden="true">/</span><span data-lang="en">EN</span>
       </button>
-      <button class="nav-burger" id="nav-burger" data-i18n-aria="burger" aria-label="メニューを開閉">MENU</button>
+      <button class="nav-burger" id="nav-burger" data-i18n-aria="burger" aria-label="メニューを開閉">Menu</button>
     </div>
   </nav>
 
@@ -127,56 +127,32 @@
   <section class="page" id="page-home">
     <div class="hero">
       <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-giant" aria-hidden="true">
-        <span>WE DIE YOUNG&nbsp;&nbsp;WE DIE YOUNG&nbsp;&nbsp;WE DIE YOUNG&nbsp;&nbsp;</span>
-        <span>WE DIE YOUNG&nbsp;&nbsp;WE DIE YOUNG&nbsp;&nbsp;WE DIE YOUNG&nbsp;&nbsp;</span>
-      </div>
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-
       <div class="hero-core" id="hero-core">
         <h1 class="sr-only">WE DIE YOUNG — 東京発のトラップ / ベースミュージックレーベル</h1>
-        <div class="glitch-wrap">
-          <img class="hero-logo" src="assets/images/logo-white.png" alt="WE DIE YOUNG" fetchpriority="high">
-          <img class="glitch-layer gl-r" src="assets/images/logo-white.png" alt="" aria-hidden="true">
-          <img class="glitch-layer gl-c" src="assets/images/logo-white.png" alt="" aria-hidden="true">
-        </div>
-        <p class="hero-sub" id="hero-sub"></p>
-        <p class="hero-tagline" id="hero-tagline"></p>
+        <img class="hero-logo" src="assets/images/logo-white.png" alt="WE DIE YOUNG" fetchpriority="high">
         <div class="hero-cta">
-          <a class="btn" href="#releases">Latest Releases</a>
-          <a class="btn ghost" href="#events">Upcoming Events</a>
+          <a class="btn" href="#releases">Latest releases</a>
+          <a class="btn ghost" href="#events">Upcoming events</a>
         </div>
-      </div>
-
-      <div class="hero-scroll" aria-hidden="true"><span></span>SCROLL</div>
-    </div>
-
-    <!-- ティッカー -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>WE DIE YOUNG <b>///</b> TOKYO <b>///</b> TRAP <b>///</b> BASS MUSIC <b>///</b> UK DUBSTEP <b>///</b> HARDWAVE <b>///</b> HARD TECHNO <b>///</b> GARAGE <b>///</b> FUTURE BASS <b>///</b></span>
-        <span>WE DIE YOUNG <b>///</b> TOKYO <b>///</b> TRAP <b>///</b> BASS MUSIC <b>///</b> UK DUBSTEP <b>///</b> HARDWAVE <b>///</b> HARD TECHNO <b>///</b> GARAGE <b>///</b> FUTURE BASS <b>///</b></span>
       </div>
     </div>
 
     <!-- フィーチャードリリース（最新1作を大きく見せる） -->
     <section class="featured">
-      <div class="wrap featured-grid">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 class="h-section">Latest Drop</h2>
+        </div>
+        <div class="featured-grid">
         <div class="featured-art reveal">
           <img id="featured-cover" src="" alt="">
-          <div class="featured-badge" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-              <text><textPath href="#circ">LATEST RELEASE • WE DIE YOUNG • LATEST RELEASE • WDY •</textPath></text>
-            </svg>
-          </div>
         </div>
         <div class="featured-info reveal">
-          <span class="eyebrow">Latest Drop</span>
-          <h2 class="featured-title" id="featured-title"></h2>
+          <h3 class="featured-title" id="featured-title"></h3>
           <p class="featured-artist" id="featured-artist"></p>
           <p class="featured-desc" id="featured-desc"></p>
           <div class="release-links featured-links" id="featured-links"></div>
+        </div>
         </div>
       </div>
     </section>
@@ -185,7 +161,7 @@
       <section class="home-section">
         <div class="section-bar">
           <h2 class="h-section">Next Event</h2>
-          <a href="#events">VIEW ALL →</a>
+          <a href="#events" data-i18n="view-all">View all →</a>
         </div>
         <div class="event-list" id="home-event"></div>
       </section>
@@ -195,7 +171,7 @@
       <section class="home-section">
         <div class="section-bar">
           <h2 class="h-section">News</h2>
-          <a href="#news">VIEW ALL →</a>
+          <a href="#news" data-i18n="view-all">View all →</a>
         </div>
         <div class="news-list" id="home-news"></div>
       </section>
@@ -206,8 +182,7 @@
         <div class="catalog__intro">
           <h2 class="h-section" id="catalog-title">Catalog</h2>
           <p class="catalog__year"></p>
-          <p class="catalog__summary"></p>
-          <a class="catalog__all" href="#releases" data-i18n="catalog-all">VIEW ALL →</a>
+          <a class="catalog__all" href="#releases" data-i18n="catalog-all">View all →</a>
         </div>
         <div class="catalog__reel">
           <ol class="catalog__track" role="list"></ol>
@@ -224,7 +199,7 @@
       <div class="wrap">
         <div class="section-bar">
           <h2 class="h-section">Video</h2>
-          <a id="video-yt-link" target="_blank" rel="noopener">YOUTUBE →</a>
+          <a id="video-yt-link" target="_blank" rel="noopener">YouTube →</a>
         </div>
         <div class="video-frame" id="home-video"></div>
       </div>
@@ -233,9 +208,8 @@
     <!-- デモ募集CTAバナー -->
     <section class="cta-banner">
       <div class="wrap cta-inner reveal">
-        <span class="eyebrow">Demo Submission</span>
-        <h2 class="cta-title">THINK YOU BELONG HERE?<br>SEND YOUR <span>DEMO.</span></h2>
-        <a class="btn" href="#contact">Submit a Demo</a>
+        <h2 class="cta-title">Think you belong here?<br>Send your demo</h2>
+        <a class="btn" href="#contact">Submit a demo</a>
       </div>
     </section>
   </section>
@@ -244,10 +218,8 @@
   <section class="page" id="page-about">
     <div class="wrap">
       <header class="page-head">
-        <span class="eyebrow">About the label</span>
         <h1 class="h-display">About</h1>
       </header>
-      <p class="about-lead" id="about-lead"></p>
       <div class="about-text" id="about-text"></div>
       <div class="pillars" id="about-pillars"></div>
     </div>
@@ -257,7 +229,6 @@
   <section class="page" id="page-artists">
     <div class="wrap">
       <header class="page-head">
-        <span class="eyebrow">Producers / DJs</span>
         <h1 class="h-display">Artists</h1>
       </header>
 
@@ -273,7 +244,6 @@
       <section class="artist-block">
         <div class="section-bar">
           <h2 class="h-section">Featured</h2>
-          <span class="section-note" data-i18n="note-featured">4作品以上に参加したアーティスト</span>
         </div>
         <div class="artist-grid" id="artist-featured"></div>
       </section>
@@ -282,7 +252,6 @@
       <section class="artist-block">
         <div class="section-bar">
           <h2 class="h-section">WE DIE YOUNG Roster</h2>
-          <span class="section-note" data-i18n="note-roster">これまで参加した全アーティスト</span>
         </div>
         <div class="roster-grid" id="artist-roster"></div>
       </section>
@@ -293,7 +262,6 @@
   <section class="page" id="page-releases">
     <div class="wrap">
       <header class="page-head">
-        <span class="eyebrow">Singles / EPs / Compilations</span>
         <h1 class="h-display">Releases</h1>
       </header>
       <div class="filter-tabs" id="release-filters"></div>
@@ -305,12 +273,11 @@
   <section class="page" id="page-events">
     <div class="wrap">
       <header class="page-head">
-        <span class="eyebrow">Shows / Parties</span>
         <h1 class="h-display">Events</h1>
       </header>
       <div class="event-tabs" id="event-tabs">
-        <button class="on" data-mode="upcoming">UPCOMING</button>
-        <button data-mode="past">ARCHIVE</button>
+        <button class="on" data-mode="upcoming" data-i18n="tab-upcoming">Upcoming</button>
+        <button data-mode="past" data-i18n="tab-archive">Archive</button>
       </div>
       <div class="event-list" id="event-list"></div>
     </div>
@@ -320,7 +287,6 @@
   <section class="page" id="page-news">
     <div class="wrap">
       <header class="page-head">
-        <span class="eyebrow">Updates</span>
         <h1 class="h-display">News</h1>
       </header>
       <div class="news-list" id="news-list"></div>
@@ -331,7 +297,6 @@
   <section class="page" id="page-contact">
     <div class="wrap">
       <header class="page-head">
-        <span class="eyebrow">Get in touch</span>
         <h1 class="h-display">Contact</h1>
       </header>
       <div class="contact-grid">
@@ -382,7 +347,7 @@
   <div class="event-modal" id="event-modal" aria-hidden="true">
     <div class="event-modal-backdrop" id="event-modal-backdrop"></div>
     <div class="event-modal-panel" role="dialog" aria-modal="true" aria-labelledby="em-title">
-      <button class="event-modal-close" id="event-modal-close" data-i18n-aria="close" aria-label="閉じる">CLOSE ✕</button>
+      <button class="event-modal-close" id="event-modal-close" data-i18n-aria="close" aria-label="閉じる"><span data-i18n="close">閉じる</span></button>
       <div class="event-modal-body" id="event-modal-body"></div>
     </div>
   </div>
@@ -401,7 +366,6 @@
     <div class="wrap footer-inner">
       <div>
         <a class="footer-logo" href="#home"><img src="assets/images/logo-white-nav.png" alt="WE DIE YOUNG"></a>
-        <p class="footer-meta" style="margin-top:14px;">Tokyo-based Bass Music Label</p>
       </div>
       <div class="footer-socials" id="footer-socials"></div>
       <p class="footer-meta">© <span id="footer-year"></span> WE DIE YOUNG. All rights reserved.</p>
@@ -410,6 +374,6 @@
 
   <!-- ★ コンテンツはすべて js/data.js を編集して更新します -->
   <script src="js/data.js?v=2026120501"></script>
-  <script src="js/main.js?v=2026120501"></script>
+  <script src="js/main.js?v=2026120901"></script>
 </body>
 </html>
