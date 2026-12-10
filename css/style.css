@@ -49,6 +49,14 @@
   --font-body: "Space Grotesk", "Noto Sans JP", sans-serif;
   --font-mono: "Inter", "Noto Sans JP", sans-serif;
 
+  /* ---- 字間（大きい見出しほど詰める。SF Pro の光学サイズ調整と同じ考え方）----
+     Anton は元から字間が狭い凝縮書体なので、一般的な -2〜-4% のうち控えめな側を使う。
+     本文・メタ情報（16px以下）は詰めない */
+  --track-xl: -.03em;    /* 64px以上の特大見出し（ページ見出し・CTA） */
+  --track-lg: -.022em;   /* 36〜64px の大見出し（リリース名・オーナー名） */
+  --track-md: -.012em;   /* 28〜40px のセクション見出し */
+  --track-sm: 0;         /* 20〜28px の小見出し（Anton の素の字間） */
+
   /* ---- 角の丸み（入れ子は「外側−余白」） ---- */
   --r-tag: 4px;
   --r-ctl: 8px;
@@ -119,7 +127,7 @@ button { font: inherit; }
   font-weight: 400;
   font-size: clamp(48px, 8vw, 88px);
   line-height: 1;
-  letter-spacing: -.01em;
+  letter-spacing: var(--track-xl);
   text-transform: uppercase;   /* Anton はロゴと揃う凝縮ゴシック。ページ見出しに限り大文字で使う */
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -132,7 +140,7 @@ button { font: inherit; }
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.04;
   text-transform: uppercase;   /* セクション見出し（Anton）だけ大文字 */
-  letter-spacing: 0;
+  letter-spacing: var(--track-md);
   text-wrap: balance;
 }
 
@@ -404,7 +412,7 @@ button { font: inherit; }
   font-weight: 400;
   font-size: clamp(36px, 5.4vw, 64px);
   line-height: 1;
-  letter-spacing: -.01em;
+  letter-spacing: var(--track-lg);
   text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -477,7 +485,7 @@ button { font: inherit; }
   font-weight: 400;
   font-size: clamp(44px, 9vw, 104px);
   line-height: 1;
-  letter-spacing: -.01em;
+  letter-spacing: var(--track-xl);
   text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -579,7 +587,7 @@ button { font: inherit; }
   font-weight: 400;
   font-size: 20px;
   line-height: 1.15;
-  letter-spacing: .01em;
+  letter-spacing: var(--track-sm);
   margin-top: 8px;
   text-transform: uppercase;
   overflow-wrap: break-word;
@@ -687,7 +695,7 @@ button { font: inherit; }
   line-height: 1.1;
   text-transform: uppercase;
   margin-top: 8px;
-  letter-spacing: .01em;
+  letter-spacing: var(--track-sm);
   overflow-wrap: break-word;
 }
 .event-meta {
@@ -794,7 +802,7 @@ button { font: inherit; }
   font-size: clamp(28px, 4vw, 40px);
   text-transform: uppercase;
   line-height: 1.04;
-  letter-spacing: 0;
+  letter-spacing: var(--track-md);
   margin: 12px 0 24px;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -885,7 +893,7 @@ button { font: inherit; }
 .em-artist__name {
   font-family: var(--font-display);
   font-size: 20px;
-  letter-spacing: .01em;
+  letter-spacing: var(--track-sm);
   text-transform: uppercase;
   color: var(--bone);
 }
@@ -1099,7 +1107,7 @@ button.news-article-btn {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 20px;
-  letter-spacing: .01em;
+  letter-spacing: var(--track-sm);
   text-transform: uppercase;
 }
 .pillar p { font-size: 14px; color: var(--ash); margin-top: 8px; line-height: 1.7; }
@@ -1158,7 +1166,7 @@ button.news-article-btn {
 .contact-side .email-link {
   font-family: var(--font-display);
   font-size: clamp(20px, 2.4vw, 24px);
-  letter-spacing: .01em;
+  letter-spacing: var(--track-sm);
   word-break: break-all;
   border-bottom: 1px solid var(--line-strong);
   display: inline-block;
@@ -1333,7 +1341,7 @@ footer {
   font-family: var(--font-display);
   color: var(--ash);
   line-height: 1;
-  letter-spacing: .01em;
+  letter-spacing: var(--track-lg);
 }
 .owner-photo.is-initials span { font-size: 64px; }
 .artist-photo.is-initials span { font-size: 48px; }
@@ -1358,7 +1366,7 @@ footer {
   font-weight: 400;
   font-size: clamp(40px, 6vw, 64px);
   line-height: 1;
-  letter-spacing: -.01em;
+  letter-spacing: var(--track-lg);
   text-transform: lowercase;   /* アーティスト名「rejection」の表記に合わせる */
   margin-bottom: 12px;
 }
@@ -1398,7 +1406,7 @@ footer {
   font-weight: 400;
   font-size: 28px;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: var(--track-md);
   margin-bottom: 8px;
 }
 .artist-card-body .artist-meta { margin-bottom: 12px; }
