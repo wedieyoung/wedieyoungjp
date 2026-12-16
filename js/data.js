@@ -793,6 +793,31 @@ const RELEASES = [
    ------------------------------------------------------------ */
 const EVENTS = [
   {
+    name: "Butterfly Effect 2nd Anniversary",
+    date: "2027-02-06",
+    timeNote: "OPEN 23:00",
+    venue: "ZEROTOKYO（新宿）",
+    venue_en: "ZEROTOKYO (Shinjuku, Tokyo)",
+    lineup: [
+      "SULLIVAN KING",
+      "Dubscribe",
+      "HiTOMi",
+      "SAKO",
+      "SID3 EFFECT",
+      "WATARU B2B WE DIE YOUNG Crew",
+      "Jür Nishizato (VJ)"
+    ],
+    flyer: "assets/images/uploads/butterfly-effect-2nd-2027.jpg",
+    ticketUrl: "",
+    guestListUrl: "https://ig.me/m/wedieyoungrec",
+    videoUrl: "",
+    report_en: [],
+    report: [],
+    credits_en: [],
+    credits: [],
+    gallery: []
+  },
+  {
     name: "WE DIE YOUNG × OUTDOOR TRACKERS IN JAPAN",
     date: "2026-10-30",
     timeNote: "23:00〜翌5:00 ／ DOOR ¥2,900（別途1ドリンク）",
@@ -1317,6 +1342,23 @@ const EVENTS = [
    ★ link は関連ページのURL。""なら本文のみ表示
    ------------------------------------------------------------ */
 const NEWS = [
+  {
+    date: "2026-12-16",
+    category: "EVENT",
+    title: "Butterfly Effect 2周年（2027.02.06 ZEROTOKYO）出演決定",
+    title_en: "WE DIE YOUNG at Butterfly Effect 2nd Anniversary — Feb 6, 2027, ZEROTOKYO",
+    body: "2027年2月6日（土）ZEROTOKYO。SULLIVAN KINGを迎える2周年公演で、WE DIE YOUNG CrewがWATARUとB2Bで出演します。",
+    body_en: "Saturday, February 6, 2027 at ZEROTOKYO. WE DIE YOUNG Crew plays B2B with WATARU at the 2nd anniversary featuring SULLIVAN KING.",
+    link: "",
+    image: "assets/images/uploads/butterfly-effect-2nd-2027.jpg",
+    article: [
+      "2027年2月6日（土）、ZEROTOKYOで開催される「Butterfly Effect 2nd Anniversary」にWE DIE YOUNG Crewが出演します。Z HALLにて、WATARUとのB2Bです。",
+      "WE DIE YOUNG Crew will play B2B with WATARU in Z HALL at \"Butterfly Effect 2nd Anniversary\" at ZEROTOKYO on Saturday, February 6, 2027.",
+      "2027.02.06 (SAT)\nOPEN 23:00\nZEROTOKYO",
+      "LINE UP\nZ HALL\nSULLIVAN KING\n\nButterfly Effect\nGuest: Dubscribe\nDJ: HiTOMi / SAKO / SID3 EFFECT\nWATARU B2B WE DIE YOUNG Crew (A-Z)\nVJ: Jür Nishizato"
+    ],
+    articleLinks: []
+  },
   {
     date: "2026-12-04",
     category: "RELEASE",

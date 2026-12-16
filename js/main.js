@@ -103,6 +103,7 @@
       "view-report": "レポートを見る",
       "read-more": "もっと読む →",
       "tickets": "チケット",
+      "guestlist": "ゲストリスト登録（DM）",
       "tickets-under18": "チケット（UNDER18）",
       "tickets-ra": "チケット（RA）",
       "aftermovie": "アフタームービー",
@@ -143,6 +144,7 @@
       "view-report": "View report",
       "read-more": "Read more →",
       "tickets": "Tickets",
+      "guestlist": "Join the guest list (DM)",
       "tickets-under18": "Tickets (Under 18)",
       "tickets-ra": "Tickets (RA)",
       "aftermovie": "Aftermovie",
@@ -457,6 +459,7 @@
         <h3 class="event-name">${esc(e.name)}</h3>
         <p class="event-meta">${esc(t(e, "venue"))}</p>
         <div class="event-lineup">${(e.lineup || []).map((n) => `<span>${esc(n)}</span>`).join("")}</div>
+        ${!isPast && e.guestListUrl ? `<a class="btn" href="${esc(e.guestListUrl)}" target="_blank" rel="noopener">${ui("guestlist")}</a>` : ""}
         ${!isPast && e.ticketUrl ? `<a class="btn" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">${ui("tickets")}</a>` : ""}
         ${!isPast && e.ticketUrlUnder18 ? `<a class="btn ghost" href="${esc(e.ticketUrlUnder18)}" target="_blank" rel="noopener">${ui("tickets-under18")}</a>` : ""}
         ${!isPast && e.ticketUrlRA ? `<a class="btn ghost" href="${esc(e.ticketUrlRA)}" target="_blank" rel="noopener">${ui("tickets-ra")}</a>` : ""}
