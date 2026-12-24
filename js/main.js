@@ -88,6 +88,7 @@
       "form-email": "メールアドレス",
       "form-message": "内容（デモの場合はSoundCloud等のリンクを記載）",
       "form-submit": "送信する",
+      "show-more": "もっと見る",
       "form-demo-note": "※ デモ応募は非公開リンク（SoundCloud private link等）でお送りください。",
       "form-reply-note": "いただいたメッセージはすべて拝見いたしますが、内容により必ずしも回答・返信することをお約束するものではありません。あらかじめご了承いただいたうえでご利用ください。",
       "burger": "メニューを開閉",
@@ -129,6 +130,7 @@
       "form-email": "Email address",
       "form-message": "Message (for demos, include a SoundCloud link, etc.)",
       "form-submit": "Send Message",
+      "show-more": "Show more",
       "form-demo-note": "* Please send demos as a private link (e.g. a SoundCloud private link).",
       "form-reply-note": "Please be aware that we will read all messages received, but we do not necessarily promise to respond or reply depending on the content. Thank you for your understanding.",
       "burger": "Toggle menu",
@@ -206,6 +208,21 @@
     x: "X", instagram: "Instagram", youtube: "YouTube", spotify: "Spotify",
     discord: "Discord", store: "Store", soundcloud: "SoundCloud"
   };
+  // 一覧の各項目に日付ベースのID（例: 2026-09-19 / 同日2件目は 2026-09-19-2）を付ける。
+  // 新しい項目は上に足す運用なので、下から数えて既存のURLが変わらないようにする
+  const itemIds = (list) => {
+    const count = {};
+    const ids = new Map();
+    [...list].reverse().forEach((x) => {
+      count[x.date] = (count[x.date] || 0) + 1;
+      ids.set(x, count[x.date] > 1 ? `${x.date}-${count[x.date]}` : x.date);
+    });
+    return ids;
+  };
+  const newsIds = itemIds(NEWS);
+  const eventIds = itemIds(EVENTS);
+  const findById = (ids, id) => [...ids.keys()].find((x) => ids.get(x) === id);
+
   const linkLabel = (k) => LINK_LABELS[String(k).toLowerCase()] || typeLabel(k);
 
   const linkBtns = (links) =>
@@ -426,12 +443,37 @@
   }
 
   // RELEASESページ + フィルター
-  const renderReleases = (type) => {
-    const list = type === "ALL" ? sortedReleases : sortedReleases.filter((r) => r.type === type);
-    $("#release-grid").innerHTML =
-      list.map(releaseCard).join("") || `<p class="empty">${ui("releases-none")}</p>`;
+  const RELEASES_STEP = 12;   // 最初に出す件数。「もっと見る」でも同じ件数ずつ足す
+  const typeSlug = (type) => type.toLowerCase().replace(/\s+/g, "-");
+  const releaseMore = $("#release-more");
+  let releaseType = "";
+  let releaseList = [];
+  let releaseShown = 0;
+
+  const showMoreReleases = () => {
+    const next = releaseList.slice(releaseShown, releaseShown + RELEASES_STEP);
+    $("#release-grid").insertAdjacentHTML("beforeend", next.map(releaseCard).join(""));
+    releaseShown += next.length;
+    releaseMore.hidden = releaseShown >= releaseList.length;
     observeReveals();
   };
+
+  const renderReleases = (type) => {
+    if (type === releaseType) return;
+    releaseType = type;
+    releaseList = type === "ALL" ? sortedReleases : sortedReleases.filter((r) => r.type === type);
+    releaseShown = 0;
+    $("#release-grid").innerHTML = releaseList.length ? "" : `<p class="empty">${ui("releases-none")}</p>`;
+    showMoreReleases();
+    $$("#release-filters button").forEach((x) => x.classList.toggle("on", x.dataset.type === type));
+  };
+
+  releaseMore.addEventListener("click", () => {
+    const first = releaseShown;
+    showMoreReleases();
+    const link = $(".release-links a", $("#release-grid").children[first]);
+    if (link) link.focus({ preventScroll: true });
+  });
 
   const types = ["ALL", ...new Set(RELEASES.map((r) => r.type).filter(Boolean))];
   $("#release-filters").innerHTML = types
@@ -439,9 +481,9 @@
     .join("");
   $$("#release-filters button").forEach((b) =>
     b.addEventListener("click", () => {
-      $$("#release-filters button").forEach((x) => x.classList.remove("on"));
-      b.classList.add("on");
-      renderReleases(b.dataset.type);
+      const type = b.dataset.type;
+      history.replaceState(null, "", type === "ALL" ? "#releases" : `#releases/${typeSlug(type)}`);
+      renderReleases(type);
     })
   );
   renderReleases("ALL");
@@ -463,7 +505,7 @@
         ${!isPast && e.ticketUrl ? `<a class="btn" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">${ui("tickets")}</a>` : ""}
         ${!isPast && e.ticketUrlUnder18 ? `<a class="btn ghost" href="${esc(e.ticketUrlUnder18)}" target="_blank" rel="noopener">${ui("tickets-under18")}</a>` : ""}
         ${!isPast && e.ticketUrlRA ? `<a class="btn ghost" href="${esc(e.ticketUrlRA)}" target="_blank" rel="noopener">${ui("tickets-ra")}</a>` : ""}
-        ${(e.report && e.report.length) || (e.gallery && e.gallery.length) ? `<button class="btn ghost event-report-btn" data-event="${esc(e.name)}">${ui("view-report")}</button>` : ""}
+        ${(e.report && e.report.length) || (e.gallery && e.gallery.length) ? `<button class="btn ghost event-report-btn" data-event="${esc(eventIds.get(e))}">${ui("view-report")}</button>` : ""}
       </div>
     </article>`;
 
@@ -508,15 +550,37 @@
     }, materialDuration());
   };
 
-  $("#event-modal-close").addEventListener("click", closeEventModal);
-  $("#event-modal-backdrop").addEventListener("click", closeEventModal);
+  // 記事・レポートはURL（#news/日付 , #events/日付）を持つ。
+  // 一覧から開いたときは履歴を1つ進め、閉じるときに戻す
+  let currentPage = "";
+  let openedInPage = false;
+  let itemTrigger = null;
+
+  const openItem = (page, id, trigger) => {
+    openedInPage = true;
+    itemTrigger = trigger;
+    location.hash = `#${page}/${id}`;
+  };
+
+  const requestCloseModal = () => {
+    if (!modal.classList.contains("open")) return;
+    if (openedInPage) {
+      openedInPage = false;   // 続けて押されても1回しか戻らない
+      history.back();
+    } else if (/^#(news|events)\/\d/.test(location.hash)) {
+      history.replaceState(null, "", currentPage === "events" ? "#events/past" : "#news");
+      route();
+    }
+  };
+
+  $("#event-modal-close").addEventListener("click", requestCloseModal);
+  $("#event-modal-backdrop").addEventListener("click", requestCloseModal);
 
   // レポートボタンはカード再描画のたびに付け直す（イベント委任）
   document.addEventListener("click", (ev) => {
     const btn = ev.target.closest(".event-report-btn");
     if (!btn) return;
-    const e = EVENTS.find((x) => x.name === btn.dataset.event);
-    if (e) openEventModal(e, btn);
+    openItem("events", btn.dataset.event, btn);
   });
 
   /* ---------- 写真ライトボックス（ギャラリー写真をクリックで拡大） ---------- */
@@ -600,10 +664,14 @@
       if (ev.key === "ArrowRight") showLightbox(lbIndex + 1);
       return;
     }
-    if (ev.key === "Escape") closeEventModal();
+    if (ev.key === "Escape") requestCloseModal();
   });
 
+  let eventMode = "";
   const renderEvents = (mode) => {
+    if (mode === eventMode) return;
+    eventMode = mode;
+    $$("#event-tabs button").forEach((x) => x.classList.toggle("on", x.dataset.mode === mode));
     const list = mode === "upcoming" ? upcoming : past;
     $("#event-list").innerHTML =
       list.map((e) => eventCard(e, mode === "past")).join("") ||
@@ -612,8 +680,7 @@
   };
   $$("#event-tabs button").forEach((b) =>
     b.addEventListener("click", () => {
-      $$("#event-tabs button").forEach((x) => x.classList.remove("on"));
-      b.classList.add("on");
+      history.replaceState(null, "", b.dataset.mode === "past" ? "#events/past" : "#events");
       renderEvents(b.dataset.mode);
     })
   );
@@ -625,10 +692,11 @@
     : `<p class="empty">${ui("events-soon")}</p>`;
 
   /* ---------- ニュース描画 ---------- */
-  const newsItem = (n, i) => {
+  const newsItem = (n) => {
+    const id = newsIds.get(n);
     const hasArticle = n.article && n.article.length;
     const thumb = `
-      <div class="news-thumb${hasArticle ? " news-thumb--clickable" : ""}"${hasArticle ? ` data-news="${i}"` : ""}>
+      <div class="news-thumb${hasArticle ? " news-thumb--clickable" : ""}"${hasArticle ? ` data-news="${id}"` : ""}>
         ${n.image
           ? `<img src="${esc(n.image)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.classList.add('news-thumb__ph');this.src='assets/images/logo-white-nav.png';">`
           : `<img class="news-thumb__ph" src="assets/images/logo-white-nav.png" alt="" aria-hidden="true" loading="lazy">`}
@@ -642,7 +710,7 @@
         <h3 class="news-title">${esc(t(n, "title"))}</h3>
         ${t(n, "body") ? `<p class="news-body">${esc(t(n, "body"))}</p>` : ""}
         ${hasArticle
-          ? `<button class="news-link news-article-btn" data-news="${i}">${ui("read-more")}</button>`
+          ? `<a class="news-link" href="#news/${id}" data-news="${id}">${ui("read-more")}</a>`
           : n.link ? `<a class="news-link" href="${esc(n.link)}" target="_blank" rel="noopener">${ui("read-more")}</a>` : ""}
       </div>
     </article>`;
@@ -677,9 +745,10 @@
 
   document.addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-news]");
-    if (!btn) return;
-    const n = NEWS[+btn.dataset.news];
-    if (n) openNewsModal(n, btn);
+    // 新しいタブで開く操作（⌘/Ctrl/Shift+クリック）はブラウザに任せる
+    if (!btn || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    openItem("news", btn.dataset.news, btn);
   });
 
   /* ---------- About描画 ---------- */
@@ -815,11 +884,37 @@
   /* ---------- ハッシュルーティング（ページ切り替え） ---------- */
   const pages = ["home", "about", "artists", "releases", "events", "news", "contact"];
 
-  const route = () => {
-    closeEventModal();
+  const baseTitle = document.title;
+
+  function route() {
     closeLightbox();
-    const hash = (location.hash || "#home").replace("#", "");
-    const page = pages.includes(hash) ? hash : "home";
+    const [name, sub = ""] = (location.hash || "#home").slice(1).split("/");
+    const target = pages.includes(name) ? name : "home";
+    const article = target === "news" && sub ? findById(newsIds, sub) : null;
+    const report = target === "events" && sub ? findById(eventIds, sub) : null;
+    const item = article || report;
+    const wasOpen = modal.classList.contains("open");
+    // 一覧やホームから開いた記事は、背後のページをそのまま残す
+    const page = item && openedInPage && currentPage ? currentPage : target;
+    const keepScroll = page === currentPage && (item || wasOpen);
+
+    if (page === "releases") {
+      const type = types.find((x) => typeSlug(x) === sub) || "ALL";
+      renderReleases(type);
+    }
+    if (page === "events" && !(wasOpen && !item)) {
+      renderEvents(sub === "past" || (report && past.includes(report)) ? "past" : "upcoming");
+    }
+    if (item) {
+      if (article) openNewsModal(article, itemTrigger);
+      else openEventModal(report, itemTrigger);
+    } else {
+      openedInPage = false;
+      closeEventModal();
+    }
+    itemTrigger = null;
+    document.title = item ? `${article ? t(article, "title") : report.name} | ${SITE.siteName}` : baseTitle;
+    currentPage = page;
     $$(".page").forEach((p) => p.classList.toggle("active", p.id === `page-${page}`));
     if (page === "home" && !setCatalogActive) setCatalogActive = initCatalog();
     setCatalogActive?.(page === "home");
@@ -827,9 +922,9 @@
       a.classList.toggle("current", a.getAttribute("href") === `#${page}`)
     );
     $("#nav-links").classList.remove("open");
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: "instant" });
     observeReveals();
-  };
+  }
 
   window.addEventListener("hashchange", route);
 

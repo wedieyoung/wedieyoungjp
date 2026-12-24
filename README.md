@@ -171,6 +171,16 @@ formEndpoint: "https://formspree.io/f/xxxxxxxx"
 
 ---
 
+## 🔗 ページごとのURL
+
+- ニュース記事: `https://wedieyoung.jp/#news/2026-12-16`（同じ日の2件目は `#news/2025-09-19-2`。下から数える）
+- イベントレポート: `#events/2025-11-02`、過去のイベント一覧: `#events/past`
+- 作品の絞り込み: `#releases/ep`、`#releases/sample-pack` など
+
+URLは日付から自動で決まります。**公開後に日付を変えたり、同じ日付の項目を既存の項目より下に足したりすると、URLが変わります。**
+
+---
+
 ## ✅ 更新時の注意
 
 - `data.js` の文字列は `" "` で囲む／各項目の末尾カンマを消さない

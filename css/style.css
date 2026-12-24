@@ -573,6 +573,9 @@ button { font: inherit; }
 
 .release-body { padding: 20px; }
 
+.release-more { display: flex; margin: 40px auto 0; }
+.release-more[hidden] { display: none; }
+
 /* リリースの種別は静かなメタ文字 */
 .tag {
   font-family: var(--font-mono);
@@ -1080,14 +1083,6 @@ button { font: inherit; }
 .news-link:hover { color: var(--red); text-decoration-color: var(--red); }
 .news-link:active { transform: scale(.97); }
 
-/* 記事モーダルを開くボタン（リンクと同じ見た目） */
-button.news-article-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
 /* ============ About ============ */
 .about-text { max-width: 720px; display: grid; gap: 16px; font-size: 16px; color: var(--fog); }
 
@@ -1152,7 +1147,14 @@ button.news-article-btn {
   border-color: var(--red);
 }
 .form-field textarea { min-height: 168px; resize: vertical; }
-.form-field select { appearance: none; cursor: pointer; }
+.form-field select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c4c4c9' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
 
 .form-note { font-size: 13px; color: var(--ash); margin-top: 16px; }
 
