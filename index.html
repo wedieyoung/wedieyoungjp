@@ -113,7 +113,7 @@
       <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Language / 言語切替">
         <span data-lang="ja">JP</span><span class="sep" aria-hidden="true">/</span><span data-lang="en">EN</span>
       </button>
-      <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="burger" aria-label="メニューを開閉">Menu</button>
+      <button class="nav-burger" id="nav-burger" data-i18n-aria="burger" aria-label="メニューを開閉">Menu</button>
     </div>
   </nav>
 
@@ -145,7 +145,7 @@
         </div>
         <div class="featured-grid">
         <div class="featured-art reveal">
-          <a id="featured-cover-link" target="_blank" rel="noopener" tabindex="-1"><img id="featured-cover" src="" alt=""></a>
+          <img id="featured-cover" src="" alt="">
         </div>
         <div class="featured-info reveal">
           <h3 class="featured-title" id="featured-title"></h3>
@@ -324,16 +324,7 @@
             <textarea id="cf-message" name="message" required></textarea>
           </div>
           <button class="btn" type="submit" data-i18n="form-submit">Send Message</button>
-          <p class="form-note" id="form-status" role="status"></p>
-          <div class="mail-help" id="mail-help" hidden>
-            <p class="mail-address" id="mail-address"></p>
-            <div class="release-links">
-              <a id="mail-gmail" target="_blank" rel="noopener" data-i18n="mail-gmail">Gmailで開く</a>
-              <button id="mail-copy" type="button" data-i18n="mail-copy">内容をコピー</button>
-              <button id="mail-copy-address" type="button" data-i18n="mail-copy-address">宛先をコピー</button>
-            </div>
-            <p class="form-note" id="copy-status" role="status"></p>
-          </div>
+          <p class="form-note" id="form-status"></p>
           <p class="form-note" data-i18n="form-demo-note">※ デモ応募は非公開リンク（SoundCloud private link等）でお送りください。</p>
           <p class="form-note" data-i18n="form-reply-note">いただいたメッセージはすべて拝見いたしますが、内容により必ずしも回答・返信することをお約束するものではありません。あらかじめご了承いただいたうえでご利用ください。</p>
         </form>

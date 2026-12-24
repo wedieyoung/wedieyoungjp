@@ -399,7 +399,7 @@ button { font: inherit; }
   gap: 64px;
   align-items: center;
 }
-.featured-art img {
+.featured-art > img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
@@ -568,11 +568,8 @@ button { font: inherit; }
 }
 .release-card:hover { background: var(--panel2); border-color: var(--line-strong); }
 
-.release-cover { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-bottom: 1px solid var(--line); }
+.release-cover { position: relative; aspect-ratio: 1; overflow: hidden; border-bottom: 1px solid var(--line); }
 .release-cover img { width: 100%; height: 100%; object-fit: cover; }
-
-a.release-cover img, .featured-art a img { transition: opacity var(--dur-fast) var(--ease); }
-a.release-cover:hover img, .featured-art a:hover img { opacity: .85; }
 
 .release-body { padding: 20px; }
 
@@ -614,7 +611,7 @@ a.release-cover:hover img, .featured-art a:hover img { opacity: .85; }
   gap: 8px;
   margin-top: 16px;
 }
-.release-links a, .release-links button {
+.release-links a {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
@@ -632,8 +629,8 @@ a.release-cover:hover img, .featured-art a:hover img { opacity: .85; }
     background-color var(--dur-fast) var(--ease),
     transform var(--dur-instant) var(--ease);
 }
-.release-links a:hover, .release-links button:hover { border-color: var(--red); background: var(--fill-hover); }
-.release-links a:active, .release-links button:active { transform: scale(.97); }
+.release-links a:hover { border-color: var(--red); background: var(--fill-hover); }
+.release-links a:active { transform: scale(.97); }
 
 /* リリース絞り込みタブ / イベントタブ（選択中だけ赤） */
 .filter-tabs, .event-tabs {
@@ -1158,9 +1155,6 @@ a.release-cover:hover img, .featured-art a:hover img { opacity: .85; }
   background-repeat: no-repeat;
   background-position: right 16px center;
 }
-
-.mail-address { margin-top: 8px; font-size: 16px; font-weight: 500; user-select: all; }
-.release-links button { cursor: pointer; }
 
 .form-note { font-size: 13px; color: var(--ash); margin-top: 16px; }
 
