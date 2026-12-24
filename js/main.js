@@ -88,6 +88,14 @@
       "form-email": "メールアドレス",
       "form-message": "内容（デモの場合はSoundCloud等のリンクを記載）",
       "form-submit": "送信する",
+      "form-compose": "メールを作成",
+      "mail-help": "まだ送信されていません。開いたメールアプリから送信してください。開かない場合は、Gmailを使うか、内容をコピーして次の宛先へお送りください。",
+      "mail-gmail": "Gmailで開く",
+      "mail-copy": "内容をコピー",
+      "mail-copy-address": "宛先をコピー",
+      "copied": "コピーしました",
+      "copy-fail": "コピーできませんでした",
+      "show-more": "もっと見る",
       "form-demo-note": "※ デモ応募は非公開リンク（SoundCloud private link等）でお送りください。",
       "form-reply-note": "いただいたメッセージはすべて拝見いたしますが、内容により必ずしも回答・返信することをお約束するものではありません。あらかじめご了承いただいたうえでご利用ください。",
       "burger": "メニューを開閉",
@@ -129,6 +137,14 @@
       "form-email": "Email address",
       "form-message": "Message (for demos, include a SoundCloud link, etc.)",
       "form-submit": "Send Message",
+      "form-compose": "Write email",
+      "mail-help": "Your message has not been sent yet. Please send it from the email app that opened. If nothing opened, use Gmail or copy the message and send it to this address.",
+      "mail-gmail": "Open in Gmail",
+      "mail-copy": "Copy message",
+      "mail-copy-address": "Copy address",
+      "copied": "Copied",
+      "copy-fail": "Could not copy",
+      "show-more": "Show more",
       "form-demo-note": "* Please send demos as a private link (e.g. a SoundCloud private link).",
       "form-reply-note": "Please be aware that we will read all messages received, but we do not necessarily promise to respond or reply depending on the content. Thank you for your understanding.",
       "burger": "Toggle menu",
@@ -206,6 +222,24 @@
     x: "X", instagram: "Instagram", youtube: "YouTube", spotify: "Spotify",
     discord: "Discord", store: "Store", soundcloud: "SoundCloud"
   };
+  // ジャケットを押したときに開くリンク（配信 → Bandcamp → Gumroad の順）
+  const mainLink = (r) => (r.links && (r.links.stream || r.links.bandcamp || r.links.gumroad)) || "";
+
+  // 一覧の各項目に日付ベースのID（例: 2026-09-19 / 同日2件目は 2026-09-19-2）を付ける。
+  // 新しい項目は上に足す運用なので、下から数えて既存のURLが変わらないようにする
+  const itemIds = (list) => {
+    const count = {};
+    const ids = new Map();
+    [...list].reverse().forEach((x) => {
+      count[x.date] = (count[x.date] || 0) + 1;
+      ids.set(x, count[x.date] > 1 ? `${x.date}-${count[x.date]}` : x.date);
+    });
+    return ids;
+  };
+  const newsIds = itemIds(NEWS);
+  const eventIds = itemIds(EVENTS);
+  const findById = (ids, id) => [...ids.keys()].find((x) => ids.get(x) === id);
+
   const linkLabel = (k) => LINK_LABELS[String(k).toLowerCase()] || typeLabel(k);
 
   const linkBtns = (links) =>
@@ -230,7 +264,7 @@
   /* ---------- リリース描画 ---------- */
   const releaseCard = (r) => `
     <article class="release-card reveal">
-      <div class="release-cover"><img src="${esc(r.cover)}" alt="${esc(r.title)} — ${esc(r.artist)}" loading="lazy"></div>
+      <a class="release-cover"${mainLink(r) ? ` href="${esc(mainLink(r))}" target="_blank" rel="noopener"` : ""} tabindex="-1"><img src="${esc(r.cover)}" alt="${esc(r.title)} — ${esc(r.artist)}" loading="lazy"></a>
       <div class="release-body">
         <span class="tag">${esc(typeLabel(r.type))}</span>
         <h3 class="release-title">${esc(r.title)}</h3>
@@ -248,6 +282,7 @@
     const f = sortedReleases[0];
     $("#featured-cover").src = f.cover;
     $("#featured-cover").alt = `${f.title} — ${f.artist}`;
+    if (mainLink(f)) $("#featured-cover-link").href = mainLink(f);
     $("#featured-title").textContent = f.title;
     $("#featured-artist").innerHTML = `<b>${esc(f.artist)}</b> &nbsp;/&nbsp; ${esc(typeLabel(f.type))} &nbsp;/&nbsp; ${fmtDate(f.date)}`;
     $("#featured-desc").textContent = t(f, "description") || "";
@@ -426,12 +461,37 @@
   }
 
   // RELEASESページ + フィルター
-  const renderReleases = (type) => {
-    const list = type === "ALL" ? sortedReleases : sortedReleases.filter((r) => r.type === type);
-    $("#release-grid").innerHTML =
-      list.map(releaseCard).join("") || `<p class="empty">${ui("releases-none")}</p>`;
+  const RELEASES_STEP = 12;   // 最初に出す件数。「もっと見る」でも同じ件数ずつ足す
+  const typeSlug = (type) => type.toLowerCase().replace(/\s+/g, "-");
+  const releaseMore = $("#release-more");
+  let releaseType = "";
+  let releaseList = [];
+  let releaseShown = 0;
+
+  const showMoreReleases = () => {
+    const next = releaseList.slice(releaseShown, releaseShown + RELEASES_STEP);
+    $("#release-grid").insertAdjacentHTML("beforeend", next.map(releaseCard).join(""));
+    releaseShown += next.length;
+    releaseMore.hidden = releaseShown >= releaseList.length;
     observeReveals();
   };
+
+  const renderReleases = (type) => {
+    if (type === releaseType) return;
+    releaseType = type;
+    releaseList = type === "ALL" ? sortedReleases : sortedReleases.filter((r) => r.type === type);
+    releaseShown = 0;
+    $("#release-grid").innerHTML = releaseList.length ? "" : `<p class="empty">${ui("releases-none")}</p>`;
+    showMoreReleases();
+    $$("#release-filters button").forEach((x) => x.classList.toggle("on", x.dataset.type === type));
+  };
+
+  releaseMore.addEventListener("click", () => {
+    const first = releaseShown;
+    showMoreReleases();
+    const link = $(".release-links a", $("#release-grid").children[first]);
+    if (link) link.focus({ preventScroll: true });
+  });
 
   const types = ["ALL", ...new Set(RELEASES.map((r) => r.type).filter(Boolean))];
   $("#release-filters").innerHTML = types
@@ -439,9 +499,9 @@
     .join("");
   $$("#release-filters button").forEach((b) =>
     b.addEventListener("click", () => {
-      $$("#release-filters button").forEach((x) => x.classList.remove("on"));
-      b.classList.add("on");
-      renderReleases(b.dataset.type);
+      const type = b.dataset.type;
+      history.replaceState(null, "", type === "ALL" ? "#releases" : `#releases/${typeSlug(type)}`);
+      renderReleases(type);
     })
   );
   renderReleases("ALL");
@@ -463,7 +523,7 @@
         ${!isPast && e.ticketUrl ? `<a class="btn" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">${ui("tickets")}</a>` : ""}
         ${!isPast && e.ticketUrlUnder18 ? `<a class="btn ghost" href="${esc(e.ticketUrlUnder18)}" target="_blank" rel="noopener">${ui("tickets-under18")}</a>` : ""}
         ${!isPast && e.ticketUrlRA ? `<a class="btn ghost" href="${esc(e.ticketUrlRA)}" target="_blank" rel="noopener">${ui("tickets-ra")}</a>` : ""}
-        ${(e.report && e.report.length) || (e.gallery && e.gallery.length) ? `<button class="btn ghost event-report-btn" data-event="${esc(e.name)}">${ui("view-report")}</button>` : ""}
+        ${(e.report && e.report.length) || (e.gallery && e.gallery.length) ? `<button class="btn ghost event-report-btn" data-event="${esc(eventIds.get(e))}">${ui("view-report")}</button>` : ""}
       </div>
     </article>`;
 
@@ -472,7 +532,9 @@
   const modalPanel = $(".event-modal-panel");
   let modalCloseTimer = null;
 
+  let modalTrigger = null;
   const prepareModalOpen = (trigger) => {
+    modalTrigger = trigger || null;
     clearTimeout(modalCloseTimer);
     modal.classList.remove("open", "closing");
     setMaterialOrigin(modalPanel, trigger);
@@ -482,6 +544,7 @@
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     modalPanel.scrollTop = 0;
+    $("#event-modal-close").focus({ preventScroll: true });
   };
 
   const openEventModal = (e, trigger) => {
@@ -491,7 +554,7 @@
       ${(t(e, "report") || []).map((p) => `<p class="em-text">${esc(p)}</p>`).join("")}
       ${e.videoUrl ? `<a class="btn em-video" href="${esc(e.videoUrl)}" target="_blank" rel="noopener">${ui("aftermovie")}</a>` : ""}
       ${(t(e, "credits") && t(e, "credits").length) ? `<div class="em-credits">${t(e, "credits").map((c) => `<p>${esc(c)}</p>`).join("")}</div>` : ""}
-      ${(e.gallery && e.gallery.length) ? `<div class="em-gallery">${e.gallery.map((g) => `<img src="${esc(g)}" alt="${esc(e.name)} photo" loading="lazy">`).join("")}</div>` : ""}
+      ${(e.gallery && e.gallery.length) ? `<div class="em-gallery">${e.gallery.map((g) => `<img src="${esc(g)}" alt="${esc(e.name)} photo" loading="lazy" role="button" tabindex="0">`).join("")}</div>` : ""}
     `;
     prepareModalOpen(trigger);
   };
@@ -506,17 +569,41 @@
     modalCloseTimer = setTimeout(() => {
       modal.classList.remove("closing");
     }, materialDuration());
+    if (modalTrigger) modalTrigger.focus({ preventScroll: true });
+    modalTrigger = null;
   };
 
-  $("#event-modal-close").addEventListener("click", closeEventModal);
-  $("#event-modal-backdrop").addEventListener("click", closeEventModal);
+  // 記事・レポートはURL（#news/日付 , #events/日付）を持つ。
+  // 一覧から開いたときは履歴を1つ進め、閉じるときに戻す
+  let currentPage = "";
+  let openedInPage = false;
+  let itemTrigger = null;
+
+  const openItem = (page, id, trigger) => {
+    openedInPage = true;
+    itemTrigger = trigger;
+    location.hash = `#${page}/${id}`;
+  };
+
+  const requestCloseModal = () => {
+    if (!modal.classList.contains("open")) return;
+    if (openedInPage) {
+      openedInPage = false;   // 続けて押されても1回しか戻らない
+      history.back();
+    } else if (/^#(news|events)\/\d/.test(location.hash)) {
+      history.replaceState(null, "", currentPage === "events" ? "#events/past" : "#news");
+      route();
+    }
+  };
+
+  $("#event-modal-close").addEventListener("click", requestCloseModal);
+  $("#event-modal-backdrop").addEventListener("click", requestCloseModal);
 
   // レポートボタンはカード再描画のたびに付け直す（イベント委任）
   document.addEventListener("click", (ev) => {
     const btn = ev.target.closest(".event-report-btn");
     if (!btn) return;
-    const e = EVENTS.find((x) => x.name === btn.dataset.event);
-    if (e) openEventModal(e, btn);
+    openItem("events", btn.dataset.event, btn);
   });
 
   /* ---------- 写真ライトボックス（ギャラリー写真をクリックで拡大） ---------- */
@@ -561,6 +648,7 @@
     void lightbox.offsetWidth;
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
+    $("#lightbox-close").focus({ preventScroll: true });
   };
 
   const closeLightbox = () => {
@@ -569,6 +657,7 @@
     lightbox.classList.add("closing");
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
+    if (lbTrigger) lbTrigger.focus({ preventScroll: true });
     lightboxCloseTimer = setTimeout(() => {
       lightbox.classList.remove("closing");
       lightbox.classList.remove("image-ready");
@@ -594,16 +683,42 @@
 
   // キーボード操作: Escは「ライトボックス → モーダル」の順に閉じる / ←→で写真送り
   addEventListener("keydown", (ev) => {
+    // 開いている面の中だけでTab移動させる
+    const layer = lightbox.classList.contains("open") ? lightbox
+      : modal.classList.contains("open") ? modalPanel : null;
+    if (layer && ev.key === "Tab") {
+      const items = $$('a[href], button, [tabindex="0"]', layer).filter((el) => el.offsetParent !== null || el.getClientRects().length);
+      const first = items[0], last = items[items.length - 1];
+      if (!layer.contains(document.activeElement)) { ev.preventDefault(); first.focus(); }
+      else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      return;
+    }
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches(".em-gallery img")) {
+      ev.preventDefault();
+      ev.target.click();
+      return;
+    }
     if (lightbox.classList.contains("open")) {
       if (ev.key === "Escape") closeLightbox();
       if (ev.key === "ArrowLeft") showLightbox(lbIndex - 1);
       if (ev.key === "ArrowRight") showLightbox(lbIndex + 1);
       return;
     }
-    if (ev.key === "Escape") closeEventModal();
+    if (ev.key === "Escape") {
+      requestCloseModal();
+      if ($("#nav-links").classList.contains("open")) {
+        setMenu(false);
+        $("#nav-burger").focus();
+      }
+    }
   });
 
+  let eventMode = "";
   const renderEvents = (mode) => {
+    if (mode === eventMode) return;
+    eventMode = mode;
+    $$("#event-tabs button").forEach((x) => x.classList.toggle("on", x.dataset.mode === mode));
     const list = mode === "upcoming" ? upcoming : past;
     $("#event-list").innerHTML =
       list.map((e) => eventCard(e, mode === "past")).join("") ||
@@ -612,8 +727,7 @@
   };
   $$("#event-tabs button").forEach((b) =>
     b.addEventListener("click", () => {
-      $$("#event-tabs button").forEach((x) => x.classList.remove("on"));
-      b.classList.add("on");
+      history.replaceState(null, "", b.dataset.mode === "past" ? "#events/past" : "#events");
       renderEvents(b.dataset.mode);
     })
   );
@@ -625,10 +739,11 @@
     : `<p class="empty">${ui("events-soon")}</p>`;
 
   /* ---------- ニュース描画 ---------- */
-  const newsItem = (n, i) => {
+  const newsItem = (n) => {
+    const id = newsIds.get(n);
     const hasArticle = n.article && n.article.length;
     const thumb = `
-      <div class="news-thumb${hasArticle ? " news-thumb--clickable" : ""}"${hasArticle ? ` data-news="${i}"` : ""}>
+      <div class="news-thumb${hasArticle ? " news-thumb--clickable" : ""}"${hasArticle ? ` data-news="${id}"` : ""}>
         ${n.image
           ? `<img src="${esc(n.image)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.classList.add('news-thumb__ph');this.src='assets/images/logo-white-nav.png';">`
           : `<img class="news-thumb__ph" src="assets/images/logo-white-nav.png" alt="" aria-hidden="true" loading="lazy">`}
@@ -642,7 +757,7 @@
         <h3 class="news-title">${esc(t(n, "title"))}</h3>
         ${t(n, "body") ? `<p class="news-body">${esc(t(n, "body"))}</p>` : ""}
         ${hasArticle
-          ? `<button class="news-link news-article-btn" data-news="${i}">${ui("read-more")}</button>`
+          ? `<a class="news-link" href="#news/${id}" data-news="${id}">${ui("read-more")}</a>`
           : n.link ? `<a class="news-link" href="${esc(n.link)}" target="_blank" rel="noopener">${ui("read-more")}</a>` : ""}
       </div>
     </article>`;
@@ -662,7 +777,7 @@
           ? `<h3 class="em-h">${esc(p)}</h3>`
           : `<p class="em-text">${esc(p).replace(/\n/g, "<br>")}</p>`
       ).join("")}
-      ${(n.gallery && n.gallery.length) ? `<div class="em-gallery">${n.gallery.map((g) => `<img src="${esc(g)}" alt="${esc(n.title)} photo" loading="lazy">`).join("")}</div>` : ""}
+      ${(n.gallery && n.gallery.length) ? `<div class="em-gallery">${n.gallery.map((g) => `<img src="${esc(g)}" alt="${esc(t(n, "title"))} photo" loading="lazy" role="button" tabindex="0">`).join("")}</div>` : ""}
       ${(n.articleLinks && n.articleLinks.length) ? `<div class="release-links em-links">${n.articleLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
       ${(n.artistCards && n.artistCards.length) ? `<div class="em-artists">${n.artistCards.map((a) => `
         <div class="em-artist">
@@ -677,9 +792,10 @@
 
   document.addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-news]");
-    if (!btn) return;
-    const n = NEWS[+btn.dataset.news];
-    if (n) openNewsModal(n, btn);
+    // 新しいタブで開く操作（⌘/Ctrl/Shift+クリック）はブラウザに任せる
+    if (!btn || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    openItem("news", btn.dataset.news, btn);
   });
 
   /* ---------- About描画 ---------- */
@@ -807,33 +923,99 @@
           $("#form-status").textContent = ui("sent-fail-mail");
         });
     } else {
-      // エンドポイント未設定時はメーラーを起動
-      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      // エンドポイント未設定時はメーラーを起動し、開かなかった人向けの送り方も表示する
+      const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      $("#mail-gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      mailText = `${subject}\n\n${bodyText}`;
+      $("#form-status").textContent = ui("mail-help");
+      $("#mail-help").hidden = false;
+      window.location.href = `mailto:${SITE.email}?${query}`;
     }
   });
+
+  let mailText = "";
+  $("#mail-address").textContent = SITE.email;
+  if (!SITE.formEndpoint) $("#contact-form [type=submit]").textContent = ui("form-compose");
+
+  const copyText = (text) => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((resolve, reject) => {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      ok ? resolve() : reject();
+    });
+  };
+  const bindCopy = (sel, getText) => {
+    const btn = $(sel);
+    btn.addEventListener("click", () => {
+      const say = (key) => { $("#copy-status").textContent = ui(key); };
+      copyText(getText()).then(() => say("copied"), () => say("copy-fail"));
+    });
+  };
+  bindCopy("#mail-copy", () => mailText);
+  bindCopy("#mail-copy-address", () => SITE.email);
 
   /* ---------- ハッシュルーティング（ページ切り替え） ---------- */
   const pages = ["home", "about", "artists", "releases", "events", "news", "contact"];
 
-  const route = () => {
-    closeEventModal();
+  const baseTitle = document.title;
+
+  function route() {
     closeLightbox();
-    const hash = (location.hash || "#home").replace("#", "");
-    const page = pages.includes(hash) ? hash : "home";
+    const [name, sub = ""] = (location.hash || "#home").slice(1).split("/");
+    const target = pages.includes(name) ? name : "home";
+    const article = target === "news" && sub ? findById(newsIds, sub) : null;
+    const report = target === "events" && sub ? findById(eventIds, sub) : null;
+    const item = article || report;
+    const wasOpen = modal.classList.contains("open");
+    // 一覧やホームから開いた記事は、背後のページをそのまま残す
+    const page = item && openedInPage && currentPage ? currentPage : target;
+    const keepScroll = page === currentPage && (item || wasOpen);
+
+    if (page === "releases") {
+      const type = types.find((x) => typeSlug(x) === sub) || "ALL";
+      renderReleases(type);
+    }
+    if (page === "events" && !(wasOpen && !item)) {
+      renderEvents(sub === "past" || (report && past.includes(report)) ? "past" : "upcoming");
+    }
+    if (item) {
+      if (article) openNewsModal(article, itemTrigger);
+      else openEventModal(report, itemTrigger);
+    } else {
+      openedInPage = false;
+      closeEventModal();
+    }
+    itemTrigger = null;
+    document.title = item ? `${article ? t(article, "title") : report.name} | ${SITE.siteName}` : baseTitle;
+    currentPage = page;
     $$(".page").forEach((p) => p.classList.toggle("active", p.id === `page-${page}`));
     if (page === "home" && !setCatalogActive) setCatalogActive = initCatalog();
     setCatalogActive?.(page === "home");
     $$(".nav-links a").forEach((a) =>
       a.classList.toggle("current", a.getAttribute("href") === `#${page}`)
     );
-    $("#nav-links").classList.remove("open");
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    setMenu(false);
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: "instant" });
     observeReveals();
-  };
+  }
 
   window.addEventListener("hashchange", route);
 
-  $("#nav-burger").addEventListener("click", () => $("#nav-links").classList.toggle("open"));
+  function setMenu(open) {
+    $("#nav-links").classList.toggle("open", open);
+    $("#nav-burger").setAttribute("aria-expanded", String(open));
+  }
+  $("#nav-burger").addEventListener("click", () => setMenu(!$("#nav-links").classList.contains("open")));
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest(".nav")) setMenu(false);
+  });
 
   /* ---------- スクロール出現アニメーション ---------- */
   function observeReveals() {

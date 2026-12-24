@@ -399,7 +399,7 @@ button { font: inherit; }
   gap: 64px;
   align-items: center;
 }
-.featured-art > img {
+.featured-art img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
@@ -568,10 +568,16 @@ button { font: inherit; }
 }
 .release-card:hover { background: var(--panel2); border-color: var(--line-strong); }
 
-.release-cover { position: relative; aspect-ratio: 1; overflow: hidden; border-bottom: 1px solid var(--line); }
+.release-cover { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-bottom: 1px solid var(--line); }
 .release-cover img { width: 100%; height: 100%; object-fit: cover; }
 
+a.release-cover img, .featured-art a img { transition: opacity var(--dur-fast) var(--ease); }
+a.release-cover:hover img, .featured-art a:hover img { opacity: .85; }
+
 .release-body { padding: 20px; }
+
+.release-more { display: flex; margin: 40px auto 0; }
+.release-more[hidden] { display: none; }
 
 /* リリースの種別は静かなメタ文字 */
 .tag {
@@ -608,7 +614,7 @@ button { font: inherit; }
   gap: 8px;
   margin-top: 16px;
 }
-.release-links a {
+.release-links a, .release-links button {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
@@ -626,8 +632,8 @@ button { font: inherit; }
     background-color var(--dur-fast) var(--ease),
     transform var(--dur-instant) var(--ease);
 }
-.release-links a:hover { border-color: var(--red); background: var(--fill-hover); }
-.release-links a:active { transform: scale(.97); }
+.release-links a:hover, .release-links button:hover { border-color: var(--red); background: var(--fill-hover); }
+.release-links a:active, .release-links button:active { transform: scale(.97); }
 
 /* リリース絞り込みタブ / イベントタブ（選択中だけ赤） */
 .filter-tabs, .event-tabs {
@@ -1080,14 +1086,6 @@ button { font: inherit; }
 .news-link:hover { color: var(--red); text-decoration-color: var(--red); }
 .news-link:active { transform: scale(.97); }
 
-/* 記事モーダルを開くボタン（リンクと同じ見た目） */
-button.news-article-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
 /* ============ About ============ */
 .about-text { max-width: 720px; display: grid; gap: 16px; font-size: 16px; color: var(--fog); }
 
@@ -1152,7 +1150,17 @@ button.news-article-btn {
   border-color: var(--red);
 }
 .form-field textarea { min-height: 168px; resize: vertical; }
-.form-field select { appearance: none; cursor: pointer; }
+.form-field select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c4c4c9' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.mail-address { margin-top: 8px; font-size: 16px; font-weight: 500; user-select: all; }
+.release-links button { cursor: pointer; }
 
 .form-note { font-size: 13px; color: var(--ash); margin-top: 16px; }
 

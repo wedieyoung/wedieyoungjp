@@ -90,7 +90,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=2026121001">
+  <link rel="stylesheet" href="css/style.css?v=2026122401">
 </head>
 <body>
 
@@ -113,7 +113,7 @@
       <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Language / 言語切替">
         <span data-lang="ja">JP</span><span class="sep" aria-hidden="true">/</span><span data-lang="en">EN</span>
       </button>
-      <button class="nav-burger" id="nav-burger" data-i18n-aria="burger" aria-label="メニューを開閉">Menu</button>
+      <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="burger" aria-label="メニューを開閉">Menu</button>
     </div>
   </nav>
 
@@ -145,7 +145,7 @@
         </div>
         <div class="featured-grid">
         <div class="featured-art reveal">
-          <img id="featured-cover" src="" alt="">
+          <a id="featured-cover-link" target="_blank" rel="noopener" tabindex="-1"><img id="featured-cover" src="" alt=""></a>
         </div>
         <div class="featured-info reveal">
           <h3 class="featured-title" id="featured-title"></h3>
@@ -266,6 +266,7 @@
       </header>
       <div class="filter-tabs" id="release-filters"></div>
       <div class="release-grid" id="release-grid"></div>
+      <button class="btn ghost release-more" id="release-more" type="button" data-i18n="show-more" hidden>もっと見る</button>
     </div>
   </section>
 
@@ -323,7 +324,16 @@
             <textarea id="cf-message" name="message" required></textarea>
           </div>
           <button class="btn" type="submit" data-i18n="form-submit">Send Message</button>
-          <p class="form-note" id="form-status"></p>
+          <p class="form-note" id="form-status" role="status"></p>
+          <div class="mail-help" id="mail-help" hidden>
+            <p class="mail-address" id="mail-address"></p>
+            <div class="release-links">
+              <a id="mail-gmail" target="_blank" rel="noopener" data-i18n="mail-gmail">Gmailで開く</a>
+              <button id="mail-copy" type="button" data-i18n="mail-copy">内容をコピー</button>
+              <button id="mail-copy-address" type="button" data-i18n="mail-copy-address">宛先をコピー</button>
+            </div>
+            <p class="form-note" id="copy-status" role="status"></p>
+          </div>
           <p class="form-note" data-i18n="form-demo-note">※ デモ応募は非公開リンク（SoundCloud private link等）でお送りください。</p>
           <p class="form-note" data-i18n="form-reply-note">いただいたメッセージはすべて拝見いたしますが、内容により必ずしも回答・返信することをお約束するものではありません。あらかじめご了承いただいたうえでご利用ください。</p>
         </form>
@@ -373,7 +383,7 @@
   </footer>
 
   <!-- ★ コンテンツはすべて js/data.js を編集して更新します -->
-  <script src="js/data.js?v=2026121601"></script>
-  <script src="js/main.js?v=2026121601"></script>
+  <script src="js/data.js?v=2026122401"></script>
+  <script src="js/main.js?v=2026122401"></script>
 </body>
 </html>
